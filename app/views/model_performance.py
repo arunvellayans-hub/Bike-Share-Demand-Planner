@@ -123,6 +123,10 @@ def render_model_performance_page() -> None:
         }
     )
     st.dataframe(display_table, use_container_width=True, hide_index=True)
+    st.caption(
+        "Runtime definition: LightGBM test runtime (0.01s) is inference-only on the pre-fitted model (validation 0.49s includes training); "
+        "Holt-Winters runtime (214.4s validation, 249.8s test) includes rolling per-origin fitting plus forecasting."
+    )
 
     # 2. Grouped error metrics chart
     st.markdown('<div class="bsd-section-title">Error Metrics by Model</div>', unsafe_allow_html=True)

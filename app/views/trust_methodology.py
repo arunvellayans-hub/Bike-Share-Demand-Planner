@@ -71,6 +71,7 @@ def render_trust_methodology_page() -> None:
         f'<div class="bsd-surface">'
         f'<div class="bsd-kicker" style="margin-bottom:6px;">Chronological Split &amp; Leakage Prevention</div>'
         f'<ul style="margin:0 0 0 18px;padding:0;font-size:13px;color:{COLORS["ink"]};line-height:1.55;">'
+        f'<li style="margin-bottom:4px;"><strong>Dataset &amp; Scope:</strong> UCI Bike Sharing hourly dataset (2011-01-01 to 2012-12-31; 17,379 observed / 165 missing hours). Historical simulation only (no live, station-level, or fleet-routing forecasts).</li>'
         f'<li style="margin-bottom:4px;"><strong>Train:</strong> 2011-01-01 to 2012-11-05 (16,015 non-missing training hours).</li>'
         f'<li style="margin-bottom:4px;"><strong>Validation:</strong> 2012-11-06 to 2012-12-03 (28 daily 00:00 origins, 672 target hours).</li>'
         f'<li style="margin-bottom:4px;"><strong>Holdout Test:</strong> 2012-12-04 to 2012-12-31 (28 daily 00:00 origins, 672 target hours).</li>'

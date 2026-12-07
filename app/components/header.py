@@ -31,7 +31,7 @@ def render_daily_header(
                 Daily Demand Plan
             </h1>
             <div style="font-size:13px;color:{COLORS["muted"]};margin-top:2px;">
-                24-hour operational demand forecast, peak windows, and model-faithful explanations.
+                Historical 24-hour simulation (2012-11-06 to 2012-12-31) with peak windows and model-faithful explanations.
             </div>
         </div>
         """,
