@@ -249,3 +249,78 @@ def test_clipped_summary_wording_consistency_across_zero_one_multi_and_missing()
     assert len(unavail) == 13
     assert all(p["raw_prediction"] is None and p["display_prediction"] is None for p in unavail)
     assert "cannot provide a forecast for 13 hour(s)" in sn_miss["daily_explanation"]["operator_summary"]
+
+
+def test_lightgbm_separates_historical_and_attribution_baselines() -> None:
+    """Phase B (3.1): LightGBM explanation separates historical demand comparison from TreeSHAP baseline."""
+    exp_path = Path("artifacts/explanations/lightgbm/2012-12-12.json")
+    if not exp_path.exists():
+        pytest.skip("LightGBM explanation artifact not present.")
+
+    payload = json.loads(exp_path.read_text(encoding="utf-8"))
+    de = payload["daily_explanation"]
+    summary = de["operator_summary"]
+
+    assert de["model_attribution_baseline"] is not None
+    assert de["comparable_reference_total"] is not None
+    assert abs(de["model_attribution_baseline"] - de["comparable_reference_total"]) > 100.0
+    assert "Historical demand comparison:" in summary
+    assert "Model attribution comparison" in summary
+    assert "internal training expected-value baseline" in summary
+    assert "separate from the comparable historical average" in summary
+
+
+def test_seasonal_naive_partial_forecast_compares_matching_hours_only() -> None:
+    """Phase B (3.2): Partial Seasonal Naive days compare only matching available hours."""
+    exp_root = Path("artifacts/explanations")
+    if not exp_root.exists():
+        pytest.skip("Explanation artifacts directory not present.")
+
+    partial_cases = [
+        ("2012-11-06", 11),
+        ("2012-11-15", 23),
+        ("2012-12-06", 23),
+        ("2012-12-31", 23),
+    ]
+    for date_str, expected_hrs in partial_cases:
+        payload = json.loads((exp_root / f"seasonal_naive/{date_str}.json").read_text(encoding="utf-8"))
+        de = payload["daily_explanation"]
+        comp = payload["comparable_day_stats"]
+
+        avail_hours = [p["hour"] for p in payload["predicted_values"] if p["prediction_available"]]
+        assert len(avail_hours) == expected_hrs
+        assert de["comparison_scope"] == "matched_available_hours"
+        assert de["matched_hours_count"] == expected_hrs
+
+        hourly_ref = comp["hourly_reference_mean"]
+        expected_matched_ref = round(sum(float(hourly_ref[str(h)]) for h in avail_hours), 2)
+        assert de["comparable_reference_total"] == pytest.approx(expected_matched_ref, abs=0.02)
+        assert de["comparable_reference_total"] < comp["reference_daily_total"]
+        assert f"Across the same {expected_hrs} matching available hour(s)" in de["operator_summary"]
+
+
+def test_saved_metrics_match_raw_predictions_not_display_clipped() -> None:
+    """Phase B (3.3): Saved MAE/RMSE in artifacts/metrics use raw predictions, not zero-clipped display values."""
+    import numpy as np
+    import pandas as pd
+
+    for split in ("validation", "test"):
+        for model_name in ("lightgbm", "holt_winters", "seasonal_naive"):
+            fc_path = Path(f"artifacts/forecasts/{model_name}_{split}.parquet")
+            met_path = Path(f"artifacts/metrics/{model_name}_{split}.json")
+            if not fc_path.exists() or not met_path.exists():
+                pytest.skip("Forecast or metric artifact missing.")
+
+            df = pd.read_parquet(fc_path)
+            saved = json.loads(met_path.read_text(encoding="utf-8"))
+            valid = df[df["prediction"].notna() & df["actual"].notna()]
+            raw_mae = round(float((valid["actual"] - valid["prediction"]).abs().mean()), 6)
+            raw_rmse = round(float(np.sqrt(((valid["actual"] - valid["prediction"]) ** 2).mean())), 6)
+
+            assert saved["mae"] == pytest.approx(raw_mae, abs=1e-6)
+            assert saved["rmse"] == pytest.approx(raw_rmse, abs=1e-6)
+
+            if (valid["prediction"] < 0).any():
+                disp_mae = round(float((valid["actual"] - valid["prediction"].clip(lower=0.0)).abs().mean()), 6)
+                assert saved["mae"] != disp_mae
+

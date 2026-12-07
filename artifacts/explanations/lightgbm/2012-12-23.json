@@ -257,6 +257,9 @@
     "raw_predicted_daily_total": 2176.0,
     "clipped_hours_count": 1,
     "comparable_reference_total": 4256.92,
+    "matched_hours_count": 24,
+    "comparison_scope": "full_24_hours",
+    "model_attribution_baseline": 4559.71,
     "difference_in_rentals": -2072.22,
     "percentage_difference": -48.7,
     "comparison_direction": "lower than",
@@ -302,7 +305,7 @@
       "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
       "LightGBM produced 1 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
     ],
-    "operator_summary": "For 2012-12-23, LightGBM forecasts 2,185 total bike rentals. This is lower than the 12-day comparable historical average of 4,257 rentals (difference: -2,072 rentals, -48.7%). Strongest upward model drivers relative to the baseline: recent 28-day baseline ridership at this hour (+209 rentals); recent 7-day average ridership at this hour (+36 rentals). Strongest downward model drivers relative to the baseline: time of year (-807 rentals); yesterday's ridership at the same hour (-658 rentals). 1 hourly raw model prediction(s) were negative before display adjustment and are shown as 0 rentals (displayed total 2,185 vs. unadjusted raw model total 2,176); the displayed daily total and peak rankings use the adjusted hourly predictions. Reliability assessment: Less reliable. Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches. LightGBM produced 1 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
+    "operator_summary": "For 2012-12-23, LightGBM forecasts 2,185 total bike rentals. Historical demand comparison: this is lower than the 12-day comparable historical average of 4,257 rentals (difference: -2,072 rentals, -48.7%). Model attribution comparison (relative to LightGBM's internal training expected-value baseline (4,560 rentals over 24 hours, separate from the comparable historical average)): strongest upward drivers are recent 28-day baseline ridership at this hour (+209 rentals); recent 7-day average ridership at this hour (+36 rentals); strongest downward drivers are time of year (-807 rentals); yesterday's ridership at the same hour (-658 rentals). 1 hourly raw model prediction(s) were negative before display adjustment and are shown as 0 rentals (displayed total 2,185 vs. unadjusted raw model total 2,176); the displayed daily total and peak rankings use the adjusted hourly predictions. Reliability assessment: Less reliable. Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches. LightGBM produced 1 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
     "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (12:00, 13:00, 16:00), while keeping a flexible crew on standby because forecast reliability is reduced (Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches; LightGBM produced 1 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display)."
   },
   "top_three_peaks": [

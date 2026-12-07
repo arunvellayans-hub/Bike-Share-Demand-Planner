@@ -108,9 +108,37 @@ def render_daily_explanation(
     peaks: Sequence[Mapping[str, Any]],
     raw_predicted_daily_total: float | None = None,
     clipped_hours_count: int = 0,
+    available_hours: Sequence[int] | None = None,
 ) -> dict[str, Any]:
     """Build structured daily facts and deterministic operator-facing explanation."""
-    ref_total = comparable_stats.reference_daily_total
+    if available_hours is None:
+        avail_hours_list = list(range(24)) if predicted_daily_total is not None else []
+    else:
+        avail_hours_list = [int(h) for h in available_hours]
+
+    if len(avail_hours_list) == 24:
+        ref_total: float | None = comparable_stats.reference_daily_total
+        matched_hours_count = 24 if ref_total is not None else 0
+        comparison_scope = "full_24_hours" if ref_total is not None else "unavailable"
+    elif 0 < len(avail_hours_list) < 24:
+        matched_vals = [
+            float(comparable_stats.hourly_reference_mean[h])
+            for h in avail_hours_list
+            if h in comparable_stats.hourly_reference_mean
+        ]
+        if len(matched_vals) == len(avail_hours_list):
+            ref_total = round(sum(matched_vals), 2)
+            matched_hours_count = len(avail_hours_list)
+            comparison_scope = "matched_available_hours"
+        else:
+            ref_total = None
+            matched_hours_count = len(matched_vals)
+            comparison_scope = "unavailable"
+    else:
+        ref_total = None
+        matched_hours_count = 0
+        comparison_scope = "unavailable"
+
     difference: float | None = None
     pct_difference: float | None = None
     comparison_direction = "unavailable"
@@ -185,33 +213,60 @@ def render_daily_explanation(
             f"For {forecast_date}, LightGBM forecasts {predicted_daily_total:,.0f} total bike rentals."
         )
         if ref_total is not None and difference is not None:
-            sentences.append(
-                f"This is {comparison_direction} the {comparable_stats.comparable_day_count}-day comparable historical average "
-                f"of {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
-                + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
-            )
+            if comparison_scope == "matched_available_hours":
+                sentences.append(
+                    f"Historical demand comparison: across the same {matched_hours_count} matching available hour(s), "
+                    f"this is {comparison_direction} the {comparable_stats.comparable_day_count}-day comparable historical average "
+                    f"of {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
+                    + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
+                )
+            else:
+                sentences.append(
+                    f"Historical demand comparison: this is {comparison_direction} the {comparable_stats.comparable_day_count}-day "
+                    f"comparable historical average of {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
+                    + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
+                )
+        bias_val = adapter_payload.get("daily_bias_term")
+        bias_clause = (
+            f"LightGBM's internal training expected-value baseline ({float(bias_val):,.0f} rentals over 24 hours, separate from the comparable historical average)"
+            if bias_val is not None
+            else "LightGBM's internal training expected-value baseline (separate from the comparable historical average)"
+        )
         pos_factors = [f for f in daily_factors if f["direction"] == "positive"][:2]
         neg_factors = [f for f in daily_factors if f["direction"] == "negative"][:2]
+        driver_clauses: list[str] = []
         if pos_factors:
             pos_txt = "; ".join(
                 f"{f['display_label']} ({f['effect_value']:+,.0f} rentals)"
                 for f in pos_factors
             )
-            sentences.append(f"Strongest upward model drivers relative to the baseline: {pos_txt}.")
+            driver_clauses.append(f"strongest upward drivers are {pos_txt}")
         if neg_factors:
             neg_txt = "; ".join(
                 f"{f['display_label']} ({f['effect_value']:+,.0f} rentals)"
                 for f in neg_factors
             )
-            sentences.append(f"Strongest downward model drivers relative to the baseline: {neg_txt}.")
+            driver_clauses.append(f"strongest downward drivers are {neg_txt}")
+        if driver_clauses:
+            sentences.append(
+                f"Model attribution comparison (relative to {bias_clause}): {'; '.join(driver_clauses)}."
+            )
 
     # Comparable-day fallback note for non-HW/LGBM or missing ref
     if model_identifier == "seasonal_naive" and ref_total is not None and difference is not None:
-        sentences.append(
-            f"Across {comparable_stats.comparable_day_count} comparable historical day(s), "
-            f"average daily demand is {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
-            + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
-        )
+        if comparison_scope == "matched_available_hours":
+            sentences.append(
+                f"Across the same {matched_hours_count} matching available hour(s) on "
+                f"{comparable_stats.comparable_day_count} comparable historical day(s), "
+                f"average demand is {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
+                + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
+            )
+        else:
+            sentences.append(
+                f"Across {comparable_stats.comparable_day_count} comparable historical day(s), "
+                f"average daily demand is {ref_total:,.0f} rentals (difference: {difference:+,.0f} rentals"
+                + (f", {pct_difference:+.1f}%)." if pct_difference is not None else ").")
+            )
 
     # Explicit clipped-prediction disclosure only when negative raw hours were floored to 0
     if clipped_hours_count > 0 and predicted_daily_total is not None:
@@ -244,6 +299,7 @@ def render_daily_explanation(
     validate_operator_text(summary_text)
     validate_operator_text(recommendation_text)
 
+    bias_term = adapter_payload.get("daily_bias_term")
     return {
         "predicted_daily_total": predicted_daily_total,
         "raw_predicted_daily_total": raw_predicted_daily_total
@@ -251,6 +307,9 @@ def render_daily_explanation(
         else predicted_daily_total,
         "clipped_hours_count": int(clipped_hours_count),
         "comparable_reference_total": ref_total,
+        "matched_hours_count": int(matched_hours_count),
+        "comparison_scope": comparison_scope,
+        "model_attribution_baseline": round(float(bias_term), 2) if bias_term is not None else None,
         "difference_in_rentals": difference,
         "percentage_difference": pct_difference,
         "comparison_direction": comparison_direction,

@@ -20,7 +20,8 @@ Bike-share operators experience sharp morning and evening commute peaks alongsid
 - **Offline Streamlit Dashboard:** Three operational views (**Daily Planning**, **Model Performance**, **Trust & Methodology**) consuming frozen artifacts without runtime model training.
 
 ## 5. Dataset
-- **Source:** UCI Bike Sharing hourly dataset (`data/raw/hour.csv`).
+- **Source:** UCI Bike Sharing hourly dataset (`data/raw/hour.csv`), available from the [UCI Machine Learning Repository (Bike Sharing Dataset)](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset).
+- **Placement:** `data/raw/hour.csv` is included in this repository; if reproducing from a fresh download, extract `hour.csv` from the UCI dataset ZIP archive into `data/raw/hour.csv`.
 - **Date Range:** `2011-01-01 00:00:00` to `2012-12-31 23:00:00`.
 - **Calendar Grid:** `17,544` expected hourly timestamps (`17,379` observed; `165` missing, including Hurricane Sandy gaps).
 
@@ -82,26 +83,31 @@ Bike-share operators experience sharp morning and evening commute peaks alongsid
 - **Trust & Methodology:** [docs/screenshots/trust_methodology_desktop.png](docs/screenshots/trust_methodology_desktop.png)
 - **Responsive Narrow Viewport (`768x900`):** [docs/screenshots/daily_planning_narrow_768.png](docs/screenshots/daily_planning_narrow_768.png)
 
-## 14. Installation (Windows Command Prompt / PowerShell)
-```cmd
-cd /d "C:\Users\arun sv\OneDrive\Desktop\Bike-Share-Demand-Planner"
+## 14. Installation (Windows PowerShell / Command Prompt)
+```powershell
+git clone https://github.com/arunvellayans-hub/Bike-Share-Demand-Planner.git
+cd Bike-Share-Demand-Planner
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ## 15. Running the Application
-```cmd
-python -m streamlit run app\streamlit_app.py
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
 ```
 The dashboard loads frozen forecasts, metrics, and explanations from `artifacts/` and `data/processed/` completely offline.
 
 ## 16. Running Tests
-```cmd
-python -m pytest -v
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-## 17. Repository Structure
+## 17. Demo Video & Repository Metadata
+- **Demo Video Walkthrough:** `[Demo Video Link Pending Recording]` — see the 3–5 minute recording script in [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md).
+- **Recommended GitHub Description:** *Offline, leakage-safe 24-hour bike-share demand forecasting & explainable planning dashboard (LightGBM, Holt-Winters, Seasonal Naive, Streamlit).*
+- **Recommended GitHub Topics:** `time-series-forecasting`, `bike-sharing`, `lightgbm`, `holt-winters`, `explainable-ai`, `treeshap`, `streamlit`
+
+## 18. Repository Structure
 ```text
 Bike-Share-Demand-Planner/
 ├── .streamlit/config.toml        # Light theme configuration
@@ -122,11 +128,11 @@ Bike-Share-Demand-Planner/
 └── requirements.txt
 ```
 
-## 18. Reproducibility
+## 19. Reproducibility
 - All `15` frozen backend artifacts (`lightgbm_model.joblib`, `lightgbm_config.json`, `selection.json`, `6` forecast Parquets, `6` metric JSONs) have verified SHA-256 checksums recorded in [docs/PACKAGING_VERIFICATION.md](docs/PACKAGING_VERIFICATION.md).
 - Detailed experiment records, trustworthiness analysis, and requirement traceability are available in [docs/MODEL_EXPERIMENTS_AND_SELECTION.md](docs/MODEL_EXPERIMENTS_AND_SELECTION.md), [docs/TRUSTWORTHINESS_AND_METHODOLOGY.md](docs/TRUSTWORTHINESS_AND_METHODOLOGY.md), [docs/PROJECT_SUMMARY.pdf](docs/PROJECT_SUMMARY.pdf), and [docs/ASSIGNMENT_REQUIREMENT_AUDIT.md](docs/ASSIGNMENT_REQUIREMENT_AUDIT.md).
 
-## 19. Limitations
+## 20. Limitations
 - Historical simulation ending `2012-12-31`; no live forecasting or streaming updates.
 - Excludes future weather forecasts.
 - System-wide hourly demand only; no station-level forecasting or fleet redistribution optimization.

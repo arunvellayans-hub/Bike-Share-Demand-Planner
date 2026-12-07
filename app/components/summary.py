@@ -94,12 +94,19 @@ def render_summary_strip(
     comp_ref = daily.get("comparable_reference_total")
     diff_val = daily.get("difference_in_rentals")
     pct_diff = daily.get("percentage_difference")
+    comp_scope = daily.get("comparison_scope", "full_24_hours")
+    matched_hrs = daily.get("matched_hours_count")
     comp_count = int(comp.get("comparable_day_count", 0) or 0)
+    scope_note = (
+        f"matched {int(matched_hrs)}/24 hrs; "
+        if comp_scope == "matched_available_hours" and matched_hrs is not None
+        else ""
+    )
     if comp_ref is not None and diff_val is not None and pct_diff is not None:
         sign = "+" if diff_val >= 0 else ""
-        comp_text = f"{_fmt_num(comp_ref, 0)} rentals ({comp_count} days; forecast {sign}{_fmt_num(diff_val, 0)}, {sign}{pct_diff:.1f}%)"
+        comp_text = f"{_fmt_num(comp_ref, 0)} rentals ({scope_note}{comp_count} days; forecast {sign}{_fmt_num(diff_val, 0)}, {sign}{pct_diff:.1f}%)"
     elif comp_ref is not None:
-        comp_text = f"{_fmt_num(comp_ref, 0)} rentals ({comp_count} comparable days)"
+        comp_text = f"{_fmt_num(comp_ref, 0)} rentals ({scope_note}{comp_count} comparable days)"
     else:
         comp_text = "Unavailable"
 

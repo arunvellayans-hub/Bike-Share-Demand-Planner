@@ -3,10 +3,10 @@
 > **Note on Source Specification:** No standalone original assignment PDF or brief file is present in the repository (`git ls-files` and workspace inspection). Accordingly, this audit uses the verified engineering requirements established in the project specifications (Sections 4–15 of the submission audit checklist) as the working baseline.
 
 ## Post-Remediation Summary
-- **Baseline Git commit:** `c0cd110` (`Initial commit: Bike-Share Demand Planner backend and Streamlit dashboard`)
+- **Baseline Git commit:** `c3f2d93` (`Add submission documentation, 1-page PDF summary, audit reports, and UI screenshots`)
 - **Frozen backend SHA-256 verification:** `15/15` hashes matched `docs/PACKAGING_VERIFICATION.md` (`0` mismatches).
-- **Automated tests:** `63 passed, 0 failed, 0 skipped` (`25` upstream NumPy 2.5 `DeprecationWarning`s from `statsmodels`).
-- **Completed in Phases C–G:** Rewrote `README.md`, created `docs/MODEL_EXPERIMENTS_AND_SELECTION.md`, `docs/TRUSTWORTHINESS_AND_METHODOLOGY.md`, `docs/PROJECT_SUMMARY.md`, 1-page `docs/PROJECT_SUMMARY.pdf`, `docs/FINAL_SUBMISSION_AUDIT.md`, captured 5 genuine screenshots in `docs/screenshots/`, added explicit simulation/runtime/scope disclosures to `app/`, and verified `.gitignore` hygiene.
+- **Automated tests:** `67 passed, 0 failed, 0 skipped` (`25` upstream NumPy 2.5 `DeprecationWarning`s from `statsmodels`).
+- **Completed in Final Corrections:** Separated LightGBM historical vs. TreeSHAP attribution baselines, fixed Seasonal Naive partial-forecast comparisons to use matching available hours only, added raw-prediction metric verification tests, added the Daily Planning Aggregate Holdout Performance strip, documented tuning caveats, ran a controlled 5-origin side-by-side benchmark and retrospective holiday/weather evaluation, untracked `.coverage`, removed machine-specific paths from `README.md`, added `docs/DEMO_VIDEO_SCRIPT.md`, and regenerated 1-page `docs/PROJECT_SUMMARY.pdf`.
 
 ---
 
@@ -25,4 +25,4 @@
 | **4.9 Trustworthiness & perturbation audit** | Run input perturbations across val/test normal, holiday, and clipped cases; preserve negative-direction finding on `2012-11-15` `lag_168 -180` (`pred_delta +4.66`, `shap 229.9->176.4`) | `tests/test_explanation_trust_audit.py` | `artifacts/metrics/task9_independent_explanation_audit.json`, `docs/TRUSTWORTHINESS_AND_METHODOLOGY.md` | **PASS** | None |
 | **5.1–5.3 Streamlit Application** (Daily Planning, Model Performance, Trust & Methodology) | 3-page offline Streamlit + Plotly app reading frozen artifacts and in-memory HW fallback with explicit scope/runtime disclosures | `app/streamlit_app.py`, `app/data_loader.py`, `app/views/*.py`, `app/components/*.py` | `tests/test_daily_planning_app.py`, `tests/test_app_pages_data.py`, `docs/screenshots/*.png` | **PASS** | None |
 | **6–12 Documentation, 1-page PDF & Screenshots** | Recruiter-ready README, experiment report, trust doc, 1-page summary MD+PDF, genuine screenshots | `README.md`, `docs/PROJECT_SUMMARY.md`, `docs/PROJECT_SUMMARY.pdf`, `docs/screenshots/*.png` | Verified 1-page PDF (`read_file`), 5 screenshots captured from live app | **PASS** | None |
-| **13–15 GitHub hygiene, final tests, final audit** | Clean `.gitignore`, no secrets/caches, 15/15 frozen hashes, `FINAL_SUBMISSION_AUDIT.md` | `.gitignore`, `docs/FINAL_SUBMISSION_AUDIT.md` | `git status`, `pytest -v` (`63 passed`), SHA-256 check (`15/15`) | **PASS** | Push new docs/screenshots to GitHub; record 3–5 min video |
+| **13–15 GitHub hygiene, final tests, final audit** | Untracked `.coverage`, no secrets/caches, 15/15 frozen hashes, `FINAL_SUBMISSION_AUDIT.md` | `.gitignore`, `docs/FINAL_SUBMISSION_AUDIT.md`, `docs/DEMO_VIDEO_SCRIPT.md` | `git ls-files .coverage` (empty), `pytest -v` (`67 passed`), SHA-256 check (`15/15`) | **PASS** | Push final commit to GitHub; record 3–5 min video |

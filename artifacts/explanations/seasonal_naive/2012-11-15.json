@@ -256,9 +256,12 @@
     "predicted_daily_total": 5315.0,
     "raw_predicted_daily_total": 5315.0,
     "clipped_hours_count": 0,
-    "comparable_reference_total": 5954.67,
-    "difference_in_rentals": -639.67,
-    "percentage_difference": -10.7,
+    "comparable_reference_total": 5947.67,
+    "matched_hours_count": 23,
+    "comparison_scope": "matched_available_hours",
+    "model_attribution_baseline": null,
+    "difference_in_rentals": -632.67,
+    "percentage_difference": -10.6,
     "comparison_direction": "lower than",
     "main_factors": [
       {
@@ -273,7 +276,7 @@
     "reliability_reasons": [
       "1 of 24 forecast hours have unavailable predictions due to missing prior observations."
     ],
-    "operator_summary": "For 2012-11-15, the Seasonal Naive baseline forecasts 5,315 rentals across 23 available hours by copying the observed hourly ridership from 7 days earlier (2012-11-08). The baseline cannot provide a forecast for 1 hour(s) because those observations from last week are missing. Across 12 comparable historical day(s), average daily demand is 5,955 rentals (difference: -640 rentals, -10.7%). Reliability assessment: Less reliable. 1 of 24 forecast hours have unavailable predictions due to missing prior observations.",
+    "operator_summary": "For 2012-11-15, the Seasonal Naive baseline forecasts 5,315 rentals across 23 available hours by copying the observed hourly ridership from 7 days earlier (2012-11-08). The baseline cannot provide a forecast for 1 hour(s) because those observations from last week are missing. Across the same 23 matching available hour(s) on 12 comparable historical day(s), average demand is 5,948 rentals (difference: -633 rentals, -10.6%). Reliability assessment: Less reliable. 1 of 24 forecast hours have unavailable predictions due to missing prior observations.",
     "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (08:00, 17:00, 18:00), while keeping a flexible crew on standby because forecast reliability is reduced (1 of 24 forecast hours have unavailable predictions due to missing prior observations)."
   },
   "top_three_peaks": [

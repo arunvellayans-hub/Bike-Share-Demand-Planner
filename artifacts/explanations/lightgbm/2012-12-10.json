@@ -257,6 +257,9 @@
     "raw_predicted_daily_total": 5259.5,
     "clipped_hours_count": 0,
     "comparable_reference_total": 5301.33,
+    "matched_hours_count": 24,
+    "comparison_scope": "full_24_hours",
+    "model_attribution_baseline": 4559.71,
     "difference_in_rentals": -41.83,
     "percentage_difference": -0.8,
     "comparison_direction": "in line with",
@@ -301,7 +304,7 @@
     "reliability_reasons": [
       "Complete recent weekly history and sufficient comparable historical days support normal forecast reliability."
     ],
-    "operator_summary": "For 2012-12-10, LightGBM forecasts 5,260 total bike rentals. This is in line with the 12-day comparable historical average of 5,301 rentals (difference: -42 rentals, -0.8%). Strongest upward model drivers relative to the baseline: last week's ridership at the same hour (+784 rentals); recent 28-day baseline ridership at this hour (+156 rentals). Strongest downward model drivers relative to the baseline: yesterday's ridership at the same hour (-287 rentals); time of year (-272 rentals). Reliability assessment: Normal reliability. Complete recent weekly history and sufficient comparable historical days support normal forecast reliability.",
+    "operator_summary": "For 2012-12-10, LightGBM forecasts 5,260 total bike rentals. Historical demand comparison: this is in line with the 12-day comparable historical average of 5,301 rentals (difference: -42 rentals, -0.8%). Model attribution comparison (relative to LightGBM's internal training expected-value baseline (4,560 rentals over 24 hours, separate from the comparable historical average)): strongest upward drivers are last week's ridership at the same hour (+784 rentals); recent 28-day baseline ridership at this hour (+156 rentals); strongest downward drivers are yesterday's ridership at the same hour (-287 rentals); time of year (-272 rentals). Reliability assessment: Normal reliability. Complete recent weekly history and sufficient comparable historical days support normal forecast reliability.",
     "operator_recommendation": "Operational heuristic (not a learned model output): maintain standard system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (17:00, 18:00, 08:00) under Lightgbm forecast guidance."
   },
   "top_three_peaks": [

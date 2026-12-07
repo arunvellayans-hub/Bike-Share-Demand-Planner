@@ -135,6 +135,12 @@ class ExplanationEngine:
             )
 
         avail_mask = display_preds_df["prediction_available"].astype(bool)
+        available_hours = [
+            int(h)
+            for h in pd.to_datetime(
+                display_preds_df.loc[avail_mask, "target_timestamp"]
+            ).dt.hour.tolist()
+        ]
         display_daily_total = (
             round(float(display_preds_df.loc[avail_mask, "display_prediction"].sum()), 2)
             if avail_mask.any()
@@ -154,6 +160,7 @@ class ExplanationEngine:
             peaks=peaks_rendered,
             raw_predicted_daily_total=raw_daily_total,
             clipped_hours_count=clipped_hours_count,
+            available_hours=available_hours,
         )
 
         # Build traceable fact sources without exposing actual future rentals

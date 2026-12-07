@@ -2,11 +2,11 @@
 
 ## 1. Executive Summary
 - **Overall Submission Readiness:** **PASS** (all technical, evaluation, explainability, UI, documentation, screenshot, test, and frozen-artifact integrity requirements verified).
-- **Remaining Manual Actions:** Record the 3–5 minute demonstration video (intentionally excluded from automation) and push the newly added documentation/screenshots commit to GitHub (`origin/main`).
+- **Remaining Manual Actions:** Record the 3–5 minute demonstration video (using [docs/DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md), intentionally excluded from automation) and push the latest commit to GitHub (`origin/main`).
 - **Source Specification Note:** No standalone original assignment brief/PDF is stored in the repository; compliance is audited against the established project requirements in `docs/ASSIGNMENT_REQUIREMENT_AUDIT.md`.
 
 ## 2. Original Assignment Requirement Checklist & Status
-All 12 requirement groups in [docs/ASSIGNMENT_REQUIREMENT_AUDIT.md](file:///c:/Users/arun%20sv/OneDrive/Desktop/Bike-Share-Demand-Planner/docs/ASSIGNMENT_REQUIREMENT_AUDIT.md) are **PASS**:
+All 12 requirement groups in [docs/ASSIGNMENT_REQUIREMENT_AUDIT.md](ASSIGNMENT_REQUIREMENT_AUDIT.md) are **PASS**:
 - Problem & Scope Definition: **PASS**
 - Dataset & Missing-Timestamp Preprocessing: **PASS**
 - Three Forecasting Model Families: **PASS**
@@ -43,9 +43,9 @@ All 12 requirement groups in [docs/ASSIGNMENT_REQUIREMENT_AUDIT.md](file:///c:/U
 - **Explainability:** `117` precomputed JSONs (`56` LightGBM, `56` Seasonal Naive, `5` Holt-Winters) + verified on-demand Holt-Winters generation across all `56` dates. TreeSHAP reconciles to `raw_prediction` (`2.50e-12` max error). `11` LightGBM perturbation tests, Seasonal Naive lag isolation, and Holt-Winters trend ablation documented in `artifacts/metrics/task9_independent_explanation_audit.json`, including the non-monotonic `2012-11-15` `lag_168` interaction.
 
 ## 6. UI, Documentation, PDF & Screenshot Completeness
-- **UI:** All 3 pages (`Daily Planning`, `Model Performance`, `Trust & Methodology`) verified with zero Streamlit exceptions and zero horizontal overflow at `1440x900` and `768x900` (sidebar expanded).
-- **Documentation:** `README.md`, `docs/ASSIGNMENT_REQUIREMENT_AUDIT.md`, `docs/MODEL_EXPERIMENTS_AND_SELECTION.md`, `docs/TRUSTWORTHINESS_AND_METHODOLOGY.md`, `docs/PROJECT_SUMMARY.md` (`733` words), and `docs/FINAL_SUBMISSION_AUDIT.md`.
-- **One-Page PDF:** `docs/PROJECT_SUMMARY.pdf` rendered via Edge headless (`172,156` bytes) and visually verified to fit cleanly on **1 printed page**.
+- **UI:** All 3 pages (`Daily Planning`, `Model Performance`, `Trust & Methodology`) verified with zero Streamlit exceptions and zero horizontal overflow across `1440x900`, `1024x900`, and `768x900`. Daily Planning includes the Aggregate Holdout Performance strip (`LightGBM` / `Holt-Winters` / `Seasonal Naive`) with explicit raw-vs-display metric disclosure, separated TreeSHAP vs. historical demand comparisons, and matched-hour partial forecast baselines.
+- **Documentation:** `README.md` (with UCI dataset ZIP note, verified launch commands, demo script link, and GitHub metadata), `docs/ASSIGNMENT_REQUIREMENT_AUDIT.md`, `docs/MODEL_EXPERIMENTS_AND_SELECTION.md` (with tuning design notes, 5-origin benchmark, and retrospective holiday/weather evaluation), `docs/TRUSTWORTHINESS_AND_METHODOLOGY.md`, `docs/PROJECT_SUMMARY.md`, `docs/DEMO_VIDEO_SCRIPT.md`, and `docs/FINAL_SUBMISSION_AUDIT.md`.
+- **One-Page PDF:** `docs/PROJECT_SUMMARY.pdf` rendered via Edge headless (`173,640` bytes) and verified to fit cleanly on **1 page**.
 - **Screenshots (`docs/screenshots/`):**
   - `daily_planning_desktop.png` (`122,609` bytes)
   - `daily_planning_explanation.png` (`136,438` bytes)
@@ -54,13 +54,13 @@ All 12 requirement groups in [docs/ASSIGNMENT_REQUIREMENT_AUDIT.md](file:///c:/U
   - `daily_planning_narrow_768.png` (`158,158` bytes)
 
 ## 7. GitHub Hygiene, Test Results & Frozen Artifact Integrity
-- **GitHub Hygiene:** `.gitignore` excludes `.venv/`, `venv/`, `env/`, `__pycache__/`, `.pytest_cache/`, `.coverage`, `htmlcov/`, `*.log`, `.env*`, and `*.zip` while tracking source code, tests, docs, `data/processed/*`, and `artifacts/*` for offline reproducibility. Secret scan returned `0` matches.
+- **GitHub Hygiene:** `.gitignore` excludes `.venv/`, `venv/`, `env/`, `__pycache__/`, `.pytest_cache/`, `.coverage`, `htmlcov/`, `*.log`, `.env*`, and `*.zip`; `.coverage` was untracked via `git rm --cached .coverage` (`git ls-files .coverage` is empty).
 - **Test Results (`.\.venv\Scripts\python.exe -m pytest -v`):**
-  - **Total:** `63` | **Passed:** `63` | **Failed:** `0` | **Skipped:** `0` | **Warnings:** `25` (upstream `statsmodels/tsa/statespace/mlemodel.py:174` NumPy 2.5 `DeprecationWarning`).
+  - **Total:** `67` | **Passed:** `67` | **Failed:** `0` | **Skipped:** `0` | **Warnings:** `25` (upstream `statsmodels/tsa/statespace/mlemodel.py:174` NumPy 2.5 `DeprecationWarning`).
 - **Frozen Artifact Integrity:** `15/15` SHA-256 hashes verified against `docs/PACKAGING_VERIFICATION.md` with **0 mismatches**.
 
 ## 8. Known Limitations & Remaining Manual Actions
-- **Limitations:** Historical simulation ending `2012-12-31`; no live forecasting; excludes weather forecasts; system-wide hourly totals only (no station-level or fleet-routing optimization); reliability flags are rule-based diagnostics rather than calibrated prediction intervals.
+- **Limitations:** Historical simulation ending `2012-12-31`; no live forecasting; excludes weather forecasts (retrospective severe-weather MAE rises to `90.56` vs. `35.01` ordinary weather on test); system-wide hourly totals only (no station-level or fleet-routing optimization); reliability flags are rule-based diagnostics rather than calibrated prediction intervals.
 - **Remaining Manual Actions:**
-  1. Commit and push the new documentation, `PROJECT_SUMMARY.pdf`, and `docs/screenshots/` to GitHub (`git add .`, `git commit`, `git push origin main`).
-  2. Record the 3–5 minute demonstration video (intentionally excluded from automation).
+  1. Commit and push all final changes to GitHub (`git add .`, `git commit`, `git push origin main`).
+  2. Record the 3–5 minute demonstration video using `docs/DEMO_VIDEO_SCRIPT.md` (intentionally excluded from automation).

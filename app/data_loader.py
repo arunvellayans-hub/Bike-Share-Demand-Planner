@@ -180,6 +180,14 @@ def load_selection_report(root_str: str | None = None) -> dict[str, Any]:
 
 
 @st.cache_data(show_spinner=False)
+def load_model_holdout_summary(model_name: str, root_str: str | None = None) -> dict[str, Any]:
+    """Load frozen aggregate holdout test metrics for one model."""
+    root = _resolve_root(Path(root_str) if root_str else None)
+    metrics_path = root / "artifacts" / "metrics" / f"{model_name}_test.json"
+    return json.loads(metrics_path.read_text(encoding="utf-8"))
+
+
+@st.cache_data(show_spinner=False)
 def load_split_comparison(split: str, root_str: str | None = None) -> pd.DataFrame:
     """Load frozen validation or test comparison CSV."""
     root = _resolve_root(Path(root_str) if root_str else None)

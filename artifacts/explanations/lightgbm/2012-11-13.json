@@ -257,6 +257,9 @@
     "raw_predicted_daily_total": 5842.3,
     "clipped_hours_count": 0,
     "comparable_reference_total": 6365.92,
+    "matched_hours_count": 24,
+    "comparison_scope": "full_24_hours",
+    "model_attribution_baseline": 4559.71,
     "difference_in_rentals": -523.62,
     "percentage_difference": -8.2,
     "comparison_direction": "lower than",
@@ -301,7 +304,7 @@
     "reliability_reasons": [
       "Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%)."
     ],
-    "operator_summary": "For 2012-11-13, LightGBM forecasts 5,842 total bike rentals. This is lower than the 12-day comparable historical average of 6,366 rentals (difference: -524 rentals, -8.2%). Strongest upward model drivers relative to the baseline: recent 28-day baseline ridership at this hour (+808 rentals); yesterday's ridership at the same hour (+241 rentals). Strongest downward model drivers relative to the baseline: time of year (-342 rentals); ridership two days earlier at the same hour (-75 rentals). Reliability assessment: Less reliable. Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%).",
+    "operator_summary": "For 2012-11-13, LightGBM forecasts 5,842 total bike rentals. Historical demand comparison: this is lower than the 12-day comparable historical average of 6,366 rentals (difference: -524 rentals, -8.2%). Model attribution comparison (relative to LightGBM's internal training expected-value baseline (4,560 rentals over 24 hours, separate from the comparable historical average)): strongest upward drivers are recent 28-day baseline ridership at this hour (+808 rentals); yesterday's ridership at the same hour (+241 rentals); strongest downward drivers are time of year (-342 rentals); ridership two days earlier at the same hour (-75 rentals). Reliability assessment: Less reliable. Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%).",
     "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (17:00, 08:00, 18:00), while keeping a flexible crew on standby because forecast reliability is reduced (Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%))."
   },
   "top_three_peaks": [

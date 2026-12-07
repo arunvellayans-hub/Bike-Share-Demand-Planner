@@ -14,7 +14,7 @@ from app.theme import COLORS
 MODEL_DRIVER_CONTEXT: dict[str, tuple[str, str]] = {
     "lightgbm": (
         "Influential Model Factors (Native TreeSHAP Contributions)",
-        "Contributions sum across the 24 hours to the raw LightGBM prediction relative to the training baseline.",
+        "TreeSHAP contributions sum across the 24 hours to the raw LightGBM prediction relative to the model's internal training expected-value baseline (separate from the comparable historical average).",
     ),
     "seasonal_naive": (
         "Influential Reference Factors (7-Day Lagged Observations)",
@@ -74,6 +74,14 @@ def render_explanation_section(
         model_id,
         ("Influential Model Factors", "Model-grounded factor decomposition from the explanation artifact."),
     )
+    attr_baseline = daily.get("model_attribution_baseline")
+    comp_ref_total = daily.get("comparable_reference_total")
+    matched_hrs = daily.get("matched_hours_count")
+    if model_id == "lightgbm" and attr_baseline is not None and comp_ref_total is not None:
+        factor_caption = (
+            f"{factor_caption} Internal training baseline: {float(attr_baseline):,.0f} rentals; "
+            f"comparable historical average ({matched_hrs or 24} hrs): {float(comp_ref_total):,.0f} rentals."
+        )
     if main_factors:
         factor_items_html = []
         for f in main_factors:

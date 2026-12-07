@@ -257,6 +257,9 @@
     "raw_predicted_daily_total": 4714.5,
     "clipped_hours_count": 0,
     "comparable_reference_total": 5584.42,
+    "matched_hours_count": 24,
+    "comparison_scope": "full_24_hours",
+    "model_attribution_baseline": 4559.71,
     "difference_in_rentals": -869.92,
     "percentage_difference": -15.6,
     "comparison_direction": "lower than",
@@ -301,7 +304,7 @@
     "reliability_reasons": [
       "Complete recent weekly history and sufficient comparable historical days support normal forecast reliability."
     ],
-    "operator_summary": "For 2012-12-17, LightGBM forecasts 4,714 total bike rentals. This is lower than the 12-day comparable historical average of 5,584 rentals (difference: -870 rentals, -15.6%). Strongest upward model drivers relative to the baseline: recent 28-day baseline ridership at this hour (+206 rentals); last week's ridership at the same hour (+156 rentals). Strongest downward model drivers relative to the baseline: time of year (-376 rentals); yesterday's ridership at the same hour (-160 rentals). Reliability assessment: Normal reliability. Complete recent weekly history and sufficient comparable historical days support normal forecast reliability.",
+    "operator_summary": "For 2012-12-17, LightGBM forecasts 4,714 total bike rentals. Historical demand comparison: this is lower than the 12-day comparable historical average of 5,584 rentals (difference: -870 rentals, -15.6%). Model attribution comparison (relative to LightGBM's internal training expected-value baseline (4,560 rentals over 24 hours, separate from the comparable historical average)): strongest upward drivers are recent 28-day baseline ridership at this hour (+206 rentals); last week's ridership at the same hour (+156 rentals); strongest downward drivers are time of year (-376 rentals); yesterday's ridership at the same hour (-160 rentals). Reliability assessment: Normal reliability. Complete recent weekly history and sufficient comparable historical days support normal forecast reliability.",
     "operator_recommendation": "Operational heuristic (not a learned model output): moderate system-wide staffing and rebalancing intensity 1-2 hours ahead of predicted peak hours (08:00, 17:00, 18:00) compared with typical comparable days (870 fewer rentals expected)."
   },
   "top_three_peaks": [

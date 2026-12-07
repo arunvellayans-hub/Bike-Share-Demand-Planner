@@ -13,6 +13,8 @@ Comparing three distinct model families tests whether learned nonlinear interact
 All tuning was performed strictly on the `28`-day validation split (`672` target hours, `670` observed actuals, `2` missing actual hours).
 
 ### 3.1 LightGBM Configurations (`artifacts/metrics/lightgbm_tuning.csv`)
+> **Experimental Design Note:** These three LightGBM configurations are multi-parameter configuration comparisons (not one-factor-at-a-time ablations): `n_estimators`, `learning_rate`, `num_leaves`, and `min_child_samples` vary together across Configs A, B, and C.
+
 | Config | `n_estimators` | `learning_rate` | `num_leaves` | `min_child_samples` | Val MAE | Val RMSE | Peak-Hour MAE | Runtime (s) | Decision |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Config A | 200 | 0.05 | 15 | 20 | 53.99 | 83.70 | 117.67 | 0.24 | Rejected |
@@ -20,6 +22,8 @@ All tuning was performed strictly on the `28`-day validation split (`672` target
 | **Config C** | **300** | **0.05** | **31** | **30** | **49.72** | **78.40** | **110.21** | **0.49** | **Selected** |
 
 ### 3.2 Holt-Winters Configurations (`artifacts/metrics/holt_winters_tuning.csv`)
+> **Experimental Design Note:** `Config A`, `Config B`, and `Config C` compare three discrete structural configurations (`trend` and `damped_trend` settings) with `seasonal='add'` (`168`h) and `nan-safe` initialization held fixed.
+
 | Config | Trend | Damped Trend | Seasonal | Val MAE | Val RMSE | Peak-Hour MAE | Fit Runtime (s) | Forecast Runtime (s) | Total Runtime (s) | Decision |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|
 | **Config A** | `add` | `False` | `add (168)` | **62.49** | **101.61** | **104.00** | **213.17** | **1.24** | **214.41** | **Selected HW** |
@@ -43,10 +47,25 @@ Because Seasonal Naive cannot predict when `t - 168h` is missing (such as post-H
 | **LightGBM (Config C)** | **50.126250** | **78.954869** | **110.237928** |
 | Holt-Winters (Config A) | 62.782476 | 102.325047 | 104.525873 |
 
-## 5. Runtime Measurement Definitions
+## 5. Runtime Measurement Definitions & Reproducible Benchmark
+### 5.1 Split-Level Pipeline Timings (`artifacts/metrics/*.json`)
 - **LightGBM**: `lightgbm_validation.json` reports `0.4866s` (fit `0.4638s` + validation inference); `lightgbm_test.json` reports `0.0145s` (inference-only on the pre-fitted model).
 - **Holt-Winters**: Rolling state-space refitting at each origin means `runtime_seconds` includes both fitting and forecasting (`213.17s` fit + `1.24s` forecast = `214.41s` on validation; `248.60s` + `1.21s` = `249.81s` on test).
 - **Seasonal Naive**: Lag lookup over the 28 origins (`0.07s` validation; `0.07s` test).
+
+### 5.2 Controlled Side-by-Side 5-Origin Benchmark (Same Origins & Hardware)
+To provide an apples-to-apples wallclock comparison across all three models on identical forecast origins without writing disk artifacts:
+- **Origins (`n = 5`):** `2012-11-06`, `2012-11-14`, `2012-11-22`, `2012-12-12`, `2012-12-25`
+- **Hardware & Environment:** Intel64 Family 6 Model 141 Stepping 1 (`Windows-11-10.0.26300-SP0`), Python `3.14.5`, `pandas 2.3.3`, `numpy 2.5.5`, `lightgbm 4.7.0`, `statsmodels 0.14.5`.
+- **Warm-up / I/O Policy:** Cold model load (`LightGBMForecaster.load`, `0.0055s`) and `SeasonalNaive.fit` (`0.0065s`) measured separately; no disk artifact writes performed during timing.
+
+| Model | Load / Fit (s) | Feature Gen (s) | Prediction (s) | Explanation (s) | End-to-End 5 Origins (s) | Mean / Origin (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| **LightGBM** | `0.0055` (load) | `0.1536` | `0.0108` | `0.5733` | `0.7376` (excl. load) | **0.1475** |
+| **Seasonal Naive** | `0.0065` (fit) | `0.0000` | `0.0089` | `0.3104` | `0.3258` | **0.0652** |
+| **Holt-Winters** | `12.4888` (fixed-params, 5 origins) / `23.6076` (1-origin MLE fit) | `0.0000` | `0.1020` | `14.6085` | `27.1994` (fixed-params) | **5.4399** |
+
+Note: Uncached cold-start `load_explanation_day('holt_winters', '2012-12-15')` in the Streamlit data loader (which also initializes `ExplanationEngine` once via `@st.cache_resource`) measured `10.54s`, after which `@st.cache_data` serves subsequent requests for that date in `<0.01s`.
 
 ## 6. Model Selection Decision (`artifacts/metrics/selection.json`)
 LightGBM Config C was selected **strictly on validation results** (`frozen_before_test_reporting: true`) using the predefined hierarchy:
@@ -62,7 +81,25 @@ LightGBM Config C was selected **strictly on validation results** (`frozen_befor
 | **LightGBM (Config C)** | **670** | **40.73** | **65.29** | **80.53** | **40.84** | **65.39** | **80.53** | **0.01** |
 | Holt-Winters (Config A) | 670 | 59.27 | 102.18 | 90.74 | 59.41 | 102.33 | 90.74 | 249.81 |
 
-## 8. Limitations
-- Metrics evaluate point forecasts without weather forecast inputs.
+## 8. Retrospective Holiday & Severe-Weather Evaluation (Observed Post-Hoc Analysis)
+> **Leakage Policy Disclosure:** Future weather (`weathersit`) is **never** passed into any forecasting model at the `00:00` origin. The breakdown below was computed **strictly retrospectively** by joining frozen forecast Parquets with observed `holiday` and `weathersit` columns from `data/raw/hour.csv` across evaluable hours. Sample sizes for holidays (`n = 48` validation; `n = 23` test) and severe weather (`n = 23` validation; `n = 69` test; `n = 0` for `weathersit == 4`) are small and should be interpreted with caution.
+
+| Split | Condition Subgroup | Evaluable Hours (`n`) | LightGBM MAE / RMSE | Holt-Winters MAE / RMSE | Seasonal Naive MAE / RMSE |
+|---|---|---:|---:|---:|---:|
+| **Validation** | Holiday (`holiday == 1`) | 48 | **68.02** / **97.89** | 118.88 / 190.26 | 116.46 / 177.58 |
+| **Validation** | Non-Holiday (`holiday == 0`) | 622 | **48.31** / **76.70** | — | — |
+| **Validation** | Severe Weather (`weathersit >= 3`) | 23 | **90.88** / **133.46** | 106.06 / 135.53 | 113.96 / 151.90 |
+| **Validation** | Ordinary Weather (`weathersit <= 2`) | 647 | **48.25** / **75.71** | — | — |
+| **Holdout Test** | Holiday (`holiday == 1`) | 23 | **36.11** / **64.94** | 146.04 / 212.82 | 197.35 / 261.48 |
+| **Holdout Test** | Non-Holiday (`holiday == 0`) | 647 | **40.90** / **65.30** | — | — |
+| **Holdout Test** | Severe Weather (`weathersit >= 3`) | 69 | **90.56** / **121.06** | 145.30 / 198.36 | 133.64 / 195.17 |
+| **Holdout Test** | Ordinary Weather (`weathersit <= 2`) | 601 | **35.01** / **55.40** | — | — |
+
+Key observations:
+- Because LightGBM includes `is_holiday` as a legitimate calendar feature, its holiday error stays dramatically lower than Holt-Winters and Seasonal Naive (`36.11` vs. `146.04` and `197.35` MAE on Christmas `2012-12-25`, `n = 23`).
+- Because future weather is excluded at midnight, LightGBM error roughly doubles to triples during severe weather (`90.88` vs. `48.25` MAE in validation; `90.56` vs. `35.01` MAE in test), confirming why severe-weather risk is documented as an explicit operational limitation.
+
+## 9. Limitations
+- Metrics evaluate point forecasts without weather forecast inputs and strictly use **raw predictions** (not zero-floored display values).
 - Unconstrained regression (`LightGBM`) and additive state-space (`Holt-Winters`) occasionally produce slightly negative raw predictions at ultra-low overnight hours; raw values are preserved for metric evaluation and TreeSHAP reconciliation, while a separate display layer floors negative values to `0`.
 - December test errors are lower than November validation errors partly because November validation contains post-Hurricane Sandy recovery anomalies (`2012-11-06`).

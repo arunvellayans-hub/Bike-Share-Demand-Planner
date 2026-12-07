@@ -257,6 +257,9 @@
     "raw_predicted_daily_total": 5647.71,
     "clipped_hours_count": 0,
     "comparable_reference_total": 4758.17,
+    "matched_hours_count": 24,
+    "comparison_scope": "full_24_hours",
+    "model_attribution_baseline": 4559.71,
     "difference_in_rentals": 889.54,
     "percentage_difference": 18.7,
     "comparison_direction": "higher than",
@@ -303,7 +306,7 @@
       "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
       "Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%)."
     ],
-    "operator_summary": "For 2012-11-12, LightGBM forecasts 5,648 total bike rentals. This is higher than the 12-day comparable historical average of 4,758 rentals (difference: +890 rentals, +18.7%). Strongest upward model drivers relative to the baseline: recent 28-day baseline ridership at this hour (+906 rentals); yesterday's ridership at the same hour (+197 rentals). Strongest downward model drivers relative to the baseline: time of year (-336 rentals); workday vs. non-workday schedule (-108 rentals). Reliability assessment: Less reliable. Target date is a public holiday, which historically produces irregular ridership patterns. Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches. Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%).",
+    "operator_summary": "For 2012-11-12, LightGBM forecasts 5,648 total bike rentals. Historical demand comparison: this is higher than the 12-day comparable historical average of 4,758 rentals (difference: +890 rentals, +18.7%). Model attribution comparison (relative to LightGBM's internal training expected-value baseline (4,560 rentals over 24 hours, separate from the comparable historical average)): strongest upward drivers are recent 28-day baseline ridership at this hour (+906 rentals); yesterday's ridership at the same hour (+197 rentals); strongest downward drivers are time of year (-336 rentals); workday vs. non-workday schedule (-108 rentals). Reliability assessment: Less reliable. Target date is a public holiday, which historically produces irregular ridership patterns. Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches. Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%).",
     "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (17:00, 15:00, 18:00), while keeping a flexible crew on standby because forecast reliability is reduced (Target date is a public holiday, which historically produces irregular ridership patterns; Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches; Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%))."
   },
   "top_three_peaks": [

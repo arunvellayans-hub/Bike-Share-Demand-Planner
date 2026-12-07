@@ -256,9 +256,12 @@
     "predicted_daily_total": 1096.0,
     "raw_predicted_daily_total": 1096.0,
     "clipped_hours_count": 0,
-    "comparable_reference_total": 6672.67,
-    "difference_in_rentals": -5576.67,
-    "percentage_difference": -83.6,
+    "comparable_reference_total": 4164.5,
+    "matched_hours_count": 11,
+    "comparison_scope": "matched_available_hours",
+    "model_attribution_baseline": null,
+    "difference_in_rentals": -3068.5,
+    "percentage_difference": -73.7,
     "comparison_direction": "lower than",
     "main_factors": [
       {
@@ -274,7 +277,7 @@
       "13 of 24 forecast hours have unavailable predictions due to missing prior observations.",
       "13 hourly observations are missing in the preceding 7 days prior to midnight."
     ],
-    "operator_summary": "For 2012-11-06, the Seasonal Naive baseline forecasts 1,096 rentals across 11 available hours by copying the observed hourly ridership from 7 days earlier (2012-10-30). The baseline cannot provide a forecast for 13 hour(s) because those observations from last week are missing. Across 12 comparable historical day(s), average daily demand is 6,673 rentals (difference: -5,577 rentals, -83.6%). Reliability assessment: Less reliable. 13 of 24 forecast hours have unavailable predictions due to missing prior observations. 13 hourly observations are missing in the preceding 7 days prior to midnight.",
+    "operator_summary": "For 2012-11-06, the Seasonal Naive baseline forecasts 1,096 rentals across 11 available hours by copying the observed hourly ridership from 7 days earlier (2012-10-30). The baseline cannot provide a forecast for 13 hour(s) because those observations from last week are missing. Across the same 11 matching available hour(s) on 12 comparable historical day(s), average demand is 4,164 rentals (difference: -3,068 rentals, -73.7%). Reliability assessment: Less reliable. 13 of 24 forecast hours have unavailable predictions due to missing prior observations. 13 hourly observations are missing in the preceding 7 days prior to midnight.",
     "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (18:00, 14:00, 15:00), while keeping a flexible crew on standby because forecast reliability is reduced (13 of 24 forecast hours have unavailable predictions due to missing prior observations; 13 hourly observations are missing in the preceding 7 days prior to midnight)."
   },
   "top_three_peaks": [

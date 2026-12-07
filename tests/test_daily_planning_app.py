@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from app.components.peaks import _clean_peak_text
 from app.components.summary import compute_actual_daily_summary
@@ -86,3 +87,26 @@ def test_clean_peak_text_deduplicates_caution_prefix() -> None:
     assert "Caution" not in cleaned
     assert warn not in cleaned
     assert cleaned == "Peak #1 at 08:00: expected demand is 500 rentals."
+
+
+def test_load_model_holdout_summary_matches_frozen_test_metrics() -> None:
+    from app.data_loader import load_model_holdout_summary
+
+    lgb = load_model_holdout_summary("lightgbm")
+    hw = load_model_holdout_summary("holt_winters")
+    sn = load_model_holdout_summary("seasonal_naive")
+
+    assert lgb["mae"] == pytest.approx(40.734185, abs=1e-6)
+    assert lgb["rmse"] == pytest.approx(65.290216, abs=1e-6)
+    assert lgb["evaluable_count"] == 670
+    assert lgb["available_prediction_count"] == 672
+
+    assert hw["mae"] == pytest.approx(59.271425, abs=1e-6)
+    assert hw["rmse"] == pytest.approx(102.18464, abs=1e-6)
+    assert hw["evaluable_count"] == 670
+    assert hw["available_prediction_count"] == 672
+
+    assert sn["mae"] == pytest.approx(63.056886, abs=1e-6)
+    assert sn["rmse"] == pytest.approx(110.348224, abs=1e-6)
+    assert sn["evaluable_count"] == 668
+    assert sn["available_prediction_count"] == 670
