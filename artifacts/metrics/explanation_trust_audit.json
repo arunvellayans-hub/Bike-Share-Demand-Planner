@@ -1,0 +1,214 @@
+{
+  "audit_timestamp": "2026-12-07T08:52:00Z",
+  "overall_status": "PASS WITH WARNINGS",
+  "approved_for_task_10": true,
+  "artifact_coverage": {
+    "expected_dates_total": 56,
+    "validation_dates_expected": 28,
+    "test_dates_expected": 28,
+    "models": {
+      "lightgbm": {
+        "count": 56,
+        "validation_covered": 28,
+        "test_covered": 28,
+        "missing_dates_count": 0
+      },
+      "seasonal_naive": {
+        "count": 56,
+        "validation_covered": 28,
+        "test_covered": 28,
+        "missing_dates_count": 0
+      },
+      "holt_winters": {
+        "count": 5,
+        "validation_covered": 3,
+        "test_covered": 2,
+        "missing_dates_count": 51,
+        "present_dates": [
+          "2012-11-06",
+          "2012-11-14",
+          "2012-11-22",
+          "2012-12-12",
+          "2012-12-25"
+        ],
+        "reason": "run_explainability_pipeline() restricts batch Holt-Winters generation to 5 representative demo_dates for CPU speed (~4-5s per origin); ExplanationEngine supports all 56 origins on demand."
+      }
+    }
+  },
+  "raw_vs_display_validation": {
+    "raw_display_mismatches": 0,
+    "forecast_parquet_mismatches": 0,
+    "lightgbm_clipped_days": 10,
+    "lightgbm_clipped_hours": 17,
+    "holt_winters_clipped_days_in_sample": 5,
+    "seasonal_naive_unavailable_days": 4,
+    "seasonal_naive_unavailable_hours": 16
+  },
+  "lightgbm_faithfulness": {
+    "max_raw_reconciliation_error_all_56": 2.5011104298755527e-12,
+    "max_json_reconciliation_diff_all_56": 0.0,
+    "reconciles_against": "raw_prediction",
+    "daily_driver_text_mismatches": 0,
+    "peak_driver_text_mismatches": 0,
+    "perturbation_experiments": [
+      {
+        "case": "Normal weekday morning peak: increase lag_168 by +150",
+        "date": "2012-11-14",
+        "hour": 8,
+        "feature": "lag_168",
+        "original_value": 601.0,
+        "perturbed_value": 751.0,
+        "original_raw_prediction": 557.6913,
+        "new_raw_prediction": 649.8368,
+        "prediction_delta": 92.1455,
+        "original_feature_contrib": 179.957,
+        "new_feature_contrib": 292.7764
+      },
+      {
+        "case": "Normal weekday evening peak: decrease lag_24 by -120",
+        "date": "2012-11-14",
+        "hour": 17,
+        "feature": "lag_24",
+        "original_value": 608.0,
+        "perturbed_value": 488.0,
+        "original_raw_prediction": 525.1966,
+        "new_raw_prediction": 510.6112,
+        "prediction_delta": -14.5854,
+        "original_feature_contrib": 37.1534,
+        "new_feature_contrib": 31.1879
+      },
+      {
+        "case": "Thanksgiving afternoon: decrease 28d baseline by -100",
+        "date": "2012-11-22",
+        "hour": 14,
+        "feature": "rolling_mean_28d_same_hour",
+        "original_value": 333.333,
+        "perturbed_value": 233.333,
+        "original_raw_prediction": 334.1503,
+        "new_raw_prediction": 249.0898,
+        "prediction_delta": -85.0606,
+        "original_feature_contrib": 100.219,
+        "new_feature_contrib": 30.224
+      },
+      {
+        "case": "Holdout weekday evening peak: increase 7d mean by +120",
+        "date": "2012-12-12",
+        "hour": 17,
+        "feature": "rolling_mean_7d_same_hour",
+        "original_value": 511.571,
+        "perturbed_value": 631.571,
+        "original_raw_prediction": 492.2368,
+        "new_raw_prediction": 521.8861,
+        "prediction_delta": 29.6493,
+        "original_feature_contrib": 8.5016,
+        "new_feature_contrib": 18.9077
+      },
+      {
+        "case": "Christmas holiday afternoon: flip is_holiday 1 -> 0",
+        "date": "2012-12-25",
+        "hour": 13,
+        "feature": "is_holiday",
+        "original_value": 1.0,
+        "perturbed_value": 0.0,
+        "original_raw_prediction": 130.2633,
+        "new_raw_prediction": 149.4025,
+        "prediction_delta": 19.1393,
+        "original_feature_contrib": -8.5042,
+        "new_feature_contrib": 0.2609
+      },
+      {
+        "case": "Clipped overnight hour: increase lag_24 by +80",
+        "date": "2012-11-06",
+        "hour": 2,
+        "feature": "lag_24",
+        "original_value": 6.0,
+        "perturbed_value": 86.0,
+        "original_raw_prediction": -3.2413,
+        "new_raw_prediction": 19.5554,
+        "prediction_delta": 22.7967,
+        "original_feature_contrib": -31.2924,
+        "new_feature_contrib": -10.7731
+      }
+    ]
+  },
+  "seasonal_naive_faithfulness": {
+    "files_audited": 56,
+    "available_hours_verified": 1328,
+    "unavailable_hours_verified": 16,
+    "mismatches": 0,
+    "perturbation": {
+      "target_date": "2012-11-14",
+      "perturbed_source_timestamp": "2012-11-07 08:00:00",
+      "original_source_cnt": 601.0,
+      "perturbed_source_cnt": 701.0,
+      "hour_8_delta": 100.0,
+      "other_hours_max_abs_delta": 0.0
+    }
+  },
+  "holt_winters_faithfulness": {
+    "files_audited": 5,
+    "state_space_reconciliation_max_diff": 0.0,
+    "legacy_6dec_json_max_diff_validation": 0.000408,
+    "legacy_6dec_json_max_diff_test": 0.000579,
+    "full_float64_roundtrip_max_diff": 0.0,
+    "trend_ablation_2012_11_14": {
+      "daily_trend_sum_reported": -13.94,
+      "raw_total_with_trend": 6014.74,
+      "raw_total_without_trend": 6028.81,
+      "observed_delta": -14.07,
+      "same_direction": true
+    }
+  },
+  "comparable_days_and_peaks": {
+    "comparable_day_mismatches_all_117": 0,
+    "tier_distribution_56_days": {
+      "exact_calendar_match": 44,
+      "same_holiday_and_weekend": 12
+    },
+    "test_day_actual_perturbation_invariance": true,
+    "top3_peak_mismatches_all_117": 0,
+    "deterministic_tie_breaking_verified": true
+  },
+  "reliability_and_language": {
+    "forbidden_technical_token_hits": 0,
+    "causal_claim_hits": 0,
+    "calibrated_interval_violations": 0,
+    "status_distribution": {
+      "lightgbm": {
+        "Normal reliability": 28,
+        "Less reliable": 28
+      },
+      "seasonal_naive": {
+        "Normal reliability": 40,
+        "Less reliable": 16
+      },
+      "holt_winters": {
+        "Less reliable": 5
+      }
+    },
+    "weather_in_model_limitations_count": 56,
+    "weather_in_reliability_reasons_count": 0
+  },
+  "warnings": [
+    {
+      "id": "W1",
+      "severity": "moderate",
+      "description": "On days with clipped overnight hours (10 LightGBM days, 5 Holt-Winters sample days), operator_summary reports the clipped display_prediction total while reliability.reasons states 'because the unconstrained additive output is not clipped at zero' without clarifying that display_prediction floored those hours to 0."
+    },
+    {
+      "id": "W2",
+      "severity": "low",
+      "description": "Holt-Winters pre-generated explanation JSON coverage is partial (5/56 dates: 3 validation, 2 test); the remaining 51 dates require on-demand ExplanationEngine execution."
+    },
+    {
+      "id": "W3",
+      "severity": "low",
+      "description": "Weather-forecast absence is documented in model_limitations (56/56 LightGBM files) rather than surfaced in reliability.reasons."
+    },
+    {
+      "id": "W4",
+      "severity": "low",
+      "description": "Legacy artifacts/metrics/holt_winters_{validation,test}.json still contain 6-decimal parameters (<= 0.00058 diff); updated HoltWintersForecaster.get_model_info() serializes full float64 (0.0 diff)."
+    }
+  ]
+}

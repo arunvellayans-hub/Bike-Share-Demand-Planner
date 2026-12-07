@@ -1,0 +1,7 @@
+split,model,common_subset_count,expected_forecast_count,common_subset_coverage,common_mae,common_rmse,common_peak_hour_mae,common_peak_hour_evaluable_count,full_prediction_coverage,full_evaluation_coverage,runtime_seconds,selected
+validation,seasonal_naive,656,672,0.97619,81.347561,127.817384,161.595238,84,0.979167,0.97619,0.067454,False
+validation,lightgbm,656,672,0.97619,50.12625,78.954869,110.237928,84,1.0,0.997024,0.486609,True
+validation,holt_winters,656,672,0.97619,62.782476,102.325047,104.525873,84,1.0,0.997024,214.407497,False
+test,seasonal_naive,668,672,0.994048,63.056886,110.348224,116.940476,84,0.997024,0.994048,0.073675,False
+test,lightgbm,668,672,0.994048,40.841414,65.387292,80.527045,84,1.0,0.997024,0.014534,True
+test,holt_winters,668,672,0.994048,59.408471,102.334831,90.73987,84,1.0,0.997024,249.806439,False

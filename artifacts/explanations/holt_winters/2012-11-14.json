@@ -1,0 +1,470 @@
+{
+  "explanation_version": "1.0.0",
+  "forecast_origin": "2012-11-14 00:00:00",
+  "forecast_date": "2012-11-14",
+  "model_identifier": "holt_winters",
+  "model_version": "Config A",
+  "calendar_profile": {
+    "is_holiday": 0,
+    "is_weekend": 0,
+    "is_workingday": 1,
+    "season": 4
+  },
+  "predicted_values": [
+    {
+      "target_timestamp": "2012-11-14 00:00:00",
+      "hour": 0,
+      "prediction": 46.1295,
+      "raw_prediction": 46.1295,
+      "display_prediction": 46.1295,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 01:00:00",
+      "hour": 1,
+      "prediction": -5.2455,
+      "raw_prediction": -5.2455,
+      "display_prediction": 0.0,
+      "was_clipped": true,
+      "display_status": "Clipped to zero",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 02:00:00",
+      "hour": 2,
+      "prediction": -13.7914,
+      "raw_prediction": -13.7914,
+      "display_prediction": 0.0,
+      "was_clipped": true,
+      "display_status": "Clipped to zero",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 03:00:00",
+      "hour": 3,
+      "prediction": -27.5045,
+      "raw_prediction": -27.5045,
+      "display_prediction": 0.0,
+      "was_clipped": true,
+      "display_status": "Clipped to zero",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 04:00:00",
+      "hour": 4,
+      "prediction": -27.0509,
+      "raw_prediction": -27.0509,
+      "display_prediction": 0.0,
+      "was_clipped": true,
+      "display_status": "Clipped to zero",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 05:00:00",
+      "hour": 5,
+      "prediction": 2.5693,
+      "raw_prediction": 2.5693,
+      "display_prediction": 2.5693,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 06:00:00",
+      "hour": 6,
+      "prediction": 122.1895,
+      "raw_prediction": 122.1895,
+      "display_prediction": 122.1895,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 07:00:00",
+      "hour": 7,
+      "prediction": 410.643,
+      "raw_prediction": 410.643,
+      "display_prediction": 410.643,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 08:00:00",
+      "hour": 8,
+      "prediction": 713.9299,
+      "raw_prediction": 713.9299,
+      "display_prediction": 713.9299,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 09:00:00",
+      "hour": 9,
+      "prediction": 323.8835,
+      "raw_prediction": 323.8835,
+      "display_prediction": 323.8835,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 10:00:00",
+      "hour": 10,
+      "prediction": 155.337,
+      "raw_prediction": 155.337,
+      "display_prediction": 155.337,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 11:00:00",
+      "hour": 11,
+      "prediction": 186.9572,
+      "raw_prediction": 186.9572,
+      "display_prediction": 186.9572,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 12:00:00",
+      "hour": 12,
+      "prediction": 273.9107,
+      "raw_prediction": 273.9107,
+      "display_prediction": 273.9107,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 13:00:00",
+      "hour": 13,
+      "prediction": 230.031,
+      "raw_prediction": 230.031,
+      "display_prediction": 230.031,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 14:00:00",
+      "hour": 14,
+      "prediction": 211.9845,
+      "raw_prediction": 211.9845,
+      "display_prediction": 211.9845,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 15:00:00",
+      "hour": 15,
+      "prediction": 244.7714,
+      "raw_prediction": 244.7714,
+      "display_prediction": 244.7714,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 16:00:00",
+      "hour": 16,
+      "prediction": 422.0582,
+      "raw_prediction": 422.0582,
+      "display_prediction": 422.0582,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 17:00:00",
+      "hour": 17,
+      "prediction": 791.5118,
+      "raw_prediction": 791.5118,
+      "display_prediction": 791.5118,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 18:00:00",
+      "hour": 18,
+      "prediction": 706.2987,
+      "raw_prediction": 706.2987,
+      "display_prediction": 706.2987,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 19:00:00",
+      "hour": 19,
+      "prediction": 461.4189,
+      "raw_prediction": 461.4189,
+      "display_prediction": 461.4189,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 20:00:00",
+      "hour": 20,
+      "prediction": 343.3724,
+      "raw_prediction": 343.3724,
+      "display_prediction": 343.3724,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 21:00:00",
+      "hour": 21,
+      "prediction": 204.9926,
+      "raw_prediction": 204.9926,
+      "display_prediction": 204.9926,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 22:00:00",
+      "hour": 22,
+      "prediction": 151.2795,
+      "raw_prediction": 151.2795,
+      "display_prediction": 151.2795,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-11-14 23:00:00",
+      "hour": 23,
+      "prediction": 85.0664,
+      "raw_prediction": 85.0664,
+      "display_prediction": 85.0664,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    }
+  ],
+  "daily_explanation": {
+    "predicted_daily_total": 6088.33,
+    "raw_predicted_daily_total": 6014.74,
+    "clipped_hours_count": 4,
+    "comparable_reference_total": 6118.92,
+    "difference_in_rentals": -30.59,
+    "percentage_difference": -0.5,
+    "comparison_direction": "in line with",
+    "main_factors": [
+      {
+        "internal_key": "hw_daily_level",
+        "display_label": "recent baseline ridership level across 24 hours",
+        "effect_value": 5593.35,
+        "direction": "positive",
+        "source_reference": "statespace:24x_level"
+      },
+      {
+        "internal_key": "hw_daily_seasonal",
+        "display_label": "net weekly seasonal adjustment for this day of the week",
+        "effect_value": 435.33,
+        "direction": "positive",
+        "source_reference": "statespace:sum_24h_seasonal"
+      },
+      {
+        "internal_key": "hw_daily_trend",
+        "display_label": "linear trend drift over the 24-hour horizon",
+        "effect_value": -13.94,
+        "direction": "negative",
+        "source_reference": "statespace:sum_24h_trend"
+      }
+    ],
+    "reliability_status": "Less reliable",
+    "reliability_reasons": [
+      "Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
+    ],
+    "operator_summary": "For 2012-11-14, Holt-Winters forecasts 6,088 total rentals. This is in line with the 12-day comparable average of 6,119 rentals (difference: -31 rentals, -0.5%). The state-space forecast combines an estimated baseline level of 5,593 rentals over 24 hours, a net weekly seasonal adjustment of +435 rentals, and a linear trend contribution of -14 rentals. 4 hourly raw model prediction(s) were negative before display adjustment and are shown as 0 rentals (displayed total 6,088 vs. unadjusted raw model total 6,015); the displayed daily total and peak rankings use the adjusted hourly predictions. Reliability assessment: Less reliable. Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
+    "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (17:00, 08:00, 18:00), while keeping a flexible crew on standby because forecast reliability is reduced (Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display)."
+  },
+  "top_three_peaks": [
+    {
+      "rank": 1,
+      "hour": 17,
+      "target_timestamp": "2012-11-14 17:00:00",
+      "predicted_rentals": 791.51,
+      "raw_predicted_rentals": 791.51,
+      "comparable_hour_reference": 724.83,
+      "difference_vs_comparable": 66.68,
+      "top_factors": [
+        {
+          "internal_key": "hw_level",
+          "display_label": "estimated baseline demand level",
+          "effect_value": 233.06,
+          "direction": "positive",
+          "source_reference": "statespace:level"
+        },
+        {
+          "internal_key": "hw_seasonal",
+          "display_label": "weekly-and-hourly seasonal cycle adjustment",
+          "effect_value": 559.29,
+          "direction": "positive",
+          "source_reference": "statespace:seasonal.L150"
+        },
+        {
+          "internal_key": "hw_trend",
+          "display_label": "recent additive demand trend",
+          "effect_value": -0.84,
+          "direction": "negative",
+          "source_reference": "statespace:trend"
+        }
+      ],
+      "uncertainty_warning": "Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
+      "operator_explanation": "Peak #1 at 17:00: expected demand is 792 rentals. Comparable historical days average 725 rentals at 17:00 (+67 rentals). Holt-Winters builds this peak from baseline level of 233, weekly-hourly seasonal adjustment of +559 and trend contribution of -0.8. Caution (Less reliable): Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
+    },
+    {
+      "rank": 2,
+      "hour": 8,
+      "target_timestamp": "2012-11-14 08:00:00",
+      "predicted_rentals": 713.93,
+      "raw_predicted_rentals": 713.93,
+      "comparable_hour_reference": 650.33,
+      "difference_vs_comparable": 63.6,
+      "top_factors": [
+        {
+          "internal_key": "hw_level",
+          "display_label": "estimated baseline demand level",
+          "effect_value": 233.06,
+          "direction": "positive",
+          "source_reference": "statespace:level"
+        },
+        {
+          "internal_key": "hw_seasonal",
+          "display_label": "weekly-and-hourly seasonal cycle adjustment",
+          "effect_value": 481.29,
+          "direction": "positive",
+          "source_reference": "statespace:seasonal.L159"
+        },
+        {
+          "internal_key": "hw_trend",
+          "display_label": "recent additive demand trend",
+          "effect_value": -0.42,
+          "direction": "negative",
+          "source_reference": "statespace:trend"
+        }
+      ],
+      "uncertainty_warning": "Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
+      "operator_explanation": "Peak #2 at 08:00: expected demand is 714 rentals. Comparable historical days average 650 rentals at 08:00 (+64 rentals). Holt-Winters builds this peak from baseline level of 233, weekly-hourly seasonal adjustment of +481 and trend contribution of -0.4. Caution (Less reliable): Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
+    },
+    {
+      "rank": 3,
+      "hour": 18,
+      "target_timestamp": "2012-11-14 18:00:00",
+      "predicted_rentals": 706.3,
+      "raw_predicted_rentals": 706.3,
+      "comparable_hour_reference": 625.08,
+      "difference_vs_comparable": 81.22,
+      "top_factors": [
+        {
+          "internal_key": "hw_level",
+          "display_label": "estimated baseline demand level",
+          "effect_value": 233.06,
+          "direction": "positive",
+          "source_reference": "statespace:level"
+        },
+        {
+          "internal_key": "hw_seasonal",
+          "display_label": "weekly-and-hourly seasonal cycle adjustment",
+          "effect_value": 474.13,
+          "direction": "positive",
+          "source_reference": "statespace:seasonal.L149"
+        },
+        {
+          "internal_key": "hw_trend",
+          "display_label": "recent additive demand trend",
+          "effect_value": -0.88,
+          "direction": "negative",
+          "source_reference": "statespace:trend"
+        }
+      ],
+      "uncertainty_warning": "Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display.",
+      "operator_explanation": "Peak #3 at 18:00: expected demand is 706 rentals. Comparable historical days average 625 rentals at 18:00 (+81 rentals). Holt-Winters builds this peak from baseline level of 233, weekly-hourly seasonal adjustment of +474 and trend contribution of -0.9. Caution (Less reliable): Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
+    }
+  ],
+  "comparable_day_stats": {
+    "forecast_date": "2012-11-14",
+    "matching_tier": "exact_calendar_match",
+    "matching_criteria": "Complete historical days within prior 120 days matching holiday=0, weekend=0, season=4",
+    "comparable_day_count": 12,
+    "comparable_dates": [
+      "2012-10-23",
+      "2012-10-24",
+      "2012-10-25",
+      "2012-10-26",
+      "2012-10-31",
+      "2012-11-01",
+      "2012-11-02",
+      "2012-11-05",
+      "2012-11-06",
+      "2012-11-07",
+      "2012-11-09",
+      "2012-11-13"
+    ],
+    "reference_daily_total": 6118.92,
+    "reference_daily_median": 5916.5,
+    "hourly_reference_mean": {
+      "0": 63.25,
+      "1": 25.25,
+      "2": 16.0,
+      "3": 6.67,
+      "4": 8.33,
+      "5": 37.5,
+      "6": 134.92,
+      "7": 391.83,
+      "8": 650.33,
+      "9": 324.0,
+      "10": 181.08,
+      "11": 209.67,
+      "12": 276.75,
+      "13": 267.67,
+      "14": 248.17,
+      "15": 285.92,
+      "16": 426.83,
+      "17": 724.83,
+      "18": 625.08,
+      "19": 423.5,
+      "20": 288.83,
+      "21": 216.75,
+      "22": 166.5,
+      "23": 119.25
+    },
+    "fallback_used": false,
+    "insufficient_history": false
+  },
+  "reliability": {
+    "status": "Less reliable",
+    "reasons": [
+      "Holt-Winters produced 4 negative overnight raw prediction(s) from its unconstrained output; those hours are floored to 0 rentals for display."
+    ],
+    "flags": [
+      "negative_raw_prediction"
+    ],
+    "is_calibrated_interval": false
+  },
+  "fact_sources": [
+    "statespace:24x_level",
+    "statespace:sum_24h_seasonal",
+    "statespace:sum_24h_trend"
+  ],
+  "reconciliation": {
+    "method": "state_space_decomposition",
+    "max_abs_difference": 0.0,
+    "reconciled": true
+  },
+  "model_limitations": [
+    "Univariate smoothing model has no holiday or calendar-event awareness and may emit negative overnight values when level drops sharply."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "total_forecast_count": 672,
+  "available_prediction_count": 670,
+  "available_actual_count": 670,
+  "evaluable_count": 668,
+  "missing_prediction_count": 2,
+  "missing_actual_count": 2,
+  "prediction_coverage": 0.997024,
+  "evaluation_coverage": 0.994048,
+  "mae": 63.056886,
+  "rmse": 110.348224,
+  "peak_hour_mae": 116.940476,
+  "peak_hour_evaluable_count": 84,
+  "peak_hour_total_count": 84,
+  "runtime_seconds": 0.073675,
+  "model_info": {
+    "model_name": "seasonal_naive",
+    "season_length_hours": 168,
+    "horizon_hours": 24,
+    "is_fitted": true,
+    "history_observations": 17379,
+    "history_start": "2011-01-01 00:00:00",
+    "history_end": "2012-12-31 23:00:00"
+  },
+  "split": "test"
+}

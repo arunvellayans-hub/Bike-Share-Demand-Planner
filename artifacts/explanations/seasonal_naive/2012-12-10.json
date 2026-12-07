@@ -1,0 +1,409 @@
+{
+  "explanation_version": "1.0.0",
+  "forecast_origin": "2012-12-10 00:00:00",
+  "forecast_date": "2012-12-10",
+  "model_identifier": "seasonal_naive",
+  "model_version": "period_168h",
+  "calendar_profile": {
+    "is_holiday": 0,
+    "is_weekend": 0,
+    "is_workingday": 1,
+    "season": 4
+  },
+  "predicted_values": [
+    {
+      "target_timestamp": "2012-12-10 00:00:00",
+      "hour": 0,
+      "prediction": 21.0,
+      "raw_prediction": 21.0,
+      "display_prediction": 21.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 01:00:00",
+      "hour": 1,
+      "prediction": 13.0,
+      "raw_prediction": 13.0,
+      "display_prediction": 13.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 02:00:00",
+      "hour": 2,
+      "prediction": 10.0,
+      "raw_prediction": 10.0,
+      "display_prediction": 10.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 03:00:00",
+      "hour": 3,
+      "prediction": 8.0,
+      "raw_prediction": 8.0,
+      "display_prediction": 8.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 04:00:00",
+      "hour": 4,
+      "prediction": 5.0,
+      "raw_prediction": 5.0,
+      "display_prediction": 5.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 05:00:00",
+      "hour": 5,
+      "prediction": 38.0,
+      "raw_prediction": 38.0,
+      "display_prediction": 38.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 06:00:00",
+      "hour": 6,
+      "prediction": 138.0,
+      "raw_prediction": 138.0,
+      "display_prediction": 138.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 07:00:00",
+      "hour": 7,
+      "prediction": 396.0,
+      "raw_prediction": 396.0,
+      "display_prediction": 396.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 08:00:00",
+      "hour": 8,
+      "prediction": 731.0,
+      "raw_prediction": 731.0,
+      "display_prediction": 731.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 09:00:00",
+      "hour": 9,
+      "prediction": 308.0,
+      "raw_prediction": 308.0,
+      "display_prediction": 308.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 10:00:00",
+      "hour": 10,
+      "prediction": 136.0,
+      "raw_prediction": 136.0,
+      "display_prediction": 136.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 11:00:00",
+      "hour": 11,
+      "prediction": 233.0,
+      "raw_prediction": 233.0,
+      "display_prediction": 233.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 12:00:00",
+      "hour": 12,
+      "prediction": 268.0,
+      "raw_prediction": 268.0,
+      "display_prediction": 268.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 13:00:00",
+      "hour": 13,
+      "prediction": 321.0,
+      "raw_prediction": 321.0,
+      "display_prediction": 321.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 14:00:00",
+      "hour": 14,
+      "prediction": 260.0,
+      "raw_prediction": 260.0,
+      "display_prediction": 260.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 15:00:00",
+      "hour": 15,
+      "prediction": 268.0,
+      "raw_prediction": 268.0,
+      "display_prediction": 268.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 16:00:00",
+      "hour": 16,
+      "prediction": 442.0,
+      "raw_prediction": 442.0,
+      "display_prediction": 442.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 17:00:00",
+      "hour": 17,
+      "prediction": 708.0,
+      "raw_prediction": 708.0,
+      "display_prediction": 708.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 18:00:00",
+      "hour": 18,
+      "prediction": 692.0,
+      "raw_prediction": 692.0,
+      "display_prediction": 692.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 19:00:00",
+      "hour": 19,
+      "prediction": 471.0,
+      "raw_prediction": 471.0,
+      "display_prediction": 471.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 20:00:00",
+      "hour": 20,
+      "prediction": 300.0,
+      "raw_prediction": 300.0,
+      "display_prediction": 300.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 21:00:00",
+      "hour": 21,
+      "prediction": 221.0,
+      "raw_prediction": 221.0,
+      "display_prediction": 221.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 22:00:00",
+      "hour": 22,
+      "prediction": 144.0,
+      "raw_prediction": 144.0,
+      "display_prediction": 144.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-10 23:00:00",
+      "hour": 23,
+      "prediction": 102.0,
+      "raw_prediction": 102.0,
+      "display_prediction": 102.0,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    }
+  ],
+  "daily_explanation": {
+    "predicted_daily_total": 6234.0,
+    "raw_predicted_daily_total": 6234.0,
+    "clipped_hours_count": 0,
+    "comparable_reference_total": 5301.33,
+    "difference_in_rentals": 932.67,
+    "percentage_difference": 17.6,
+    "comparison_direction": "higher than",
+    "main_factors": [
+      {
+        "internal_key": "seasonal_naive_reference_week",
+        "display_label": "direct copy of hourly ridership from 7 days earlier (2012-12-03)",
+        "effect_value": 6234.0,
+        "direction": "positive",
+        "source_reference": "seasonal_naive_period:168h"
+      }
+    ],
+    "reliability_status": "Normal reliability",
+    "reliability_reasons": [
+      "Complete recent weekly history and sufficient comparable historical days support normal forecast reliability."
+    ],
+    "operator_summary": "For 2012-12-10, the Seasonal Naive baseline forecasts 6,234 rentals across 24 available hours by copying the observed hourly ridership from 7 days earlier (2012-12-03). Across 12 comparable historical day(s), average daily demand is 5,301 rentals (difference: +933 rentals, +17.6%). Reliability assessment: Normal reliability. Complete recent weekly history and sufficient comparable historical days support normal forecast reliability.",
+    "operator_recommendation": "Operational heuristic (not a learned model output): increase system-wide rebalancing capacity 1-2 hours ahead of predicted peak hours (08:00, 17:00, 18:00), as total displayed demand is forecast to run 933 rentals above comparable days."
+  },
+  "top_three_peaks": [
+    {
+      "rank": 1,
+      "hour": 8,
+      "target_timestamp": "2012-12-10 08:00:00",
+      "predicted_rentals": 731.0,
+      "raw_predicted_rentals": 731.0,
+      "comparable_hour_reference": 598.33,
+      "difference_vs_comparable": 132.67,
+      "top_factors": [
+        {
+          "internal_key": "seasonal_naive_lag_168",
+          "display_label": "observed ridership from the same hour 7 days earlier (2012-12-03 08:00)",
+          "effect_value": 731.0,
+          "direction": "positive",
+          "source_reference": "seasonal_naive:2012-12-03 08:00:00"
+        }
+      ],
+      "uncertainty_warning": null,
+      "operator_explanation": "Peak #1 at 08:00: expected demand is 731 rentals. Comparable historical days average 598 rentals at 08:00 (+133 rentals). Seasonal Naive sets this forecast directly equal to the observed count from 7 days earlier (2012-12-03 08:00:00)."
+    },
+    {
+      "rank": 2,
+      "hour": 17,
+      "target_timestamp": "2012-12-10 17:00:00",
+      "predicted_rentals": 708.0,
+      "raw_predicted_rentals": 708.0,
+      "comparable_hour_reference": 560.83,
+      "difference_vs_comparable": 147.17,
+      "top_factors": [
+        {
+          "internal_key": "seasonal_naive_lag_168",
+          "display_label": "observed ridership from the same hour 7 days earlier (2012-12-03 17:00)",
+          "effect_value": 708.0,
+          "direction": "positive",
+          "source_reference": "seasonal_naive:2012-12-03 17:00:00"
+        }
+      ],
+      "uncertainty_warning": null,
+      "operator_explanation": "Peak #2 at 17:00: expected demand is 708 rentals. Comparable historical days average 561 rentals at 17:00 (+147 rentals). Seasonal Naive sets this forecast directly equal to the observed count from 7 days earlier (2012-12-03 17:00:00)."
+    },
+    {
+      "rank": 3,
+      "hour": 18,
+      "target_timestamp": "2012-12-10 18:00:00",
+      "predicted_rentals": 692.0,
+      "raw_predicted_rentals": 692.0,
+      "comparable_hour_reference": 518.17,
+      "difference_vs_comparable": 173.83,
+      "top_factors": [
+        {
+          "internal_key": "seasonal_naive_lag_168",
+          "display_label": "observed ridership from the same hour 7 days earlier (2012-12-03 18:00)",
+          "effect_value": 692.0,
+          "direction": "positive",
+          "source_reference": "seasonal_naive:2012-12-03 18:00:00"
+        }
+      ],
+      "uncertainty_warning": null,
+      "operator_explanation": "Peak #3 at 18:00: expected demand is 692 rentals. Comparable historical days average 518 rentals at 18:00 (+174 rentals). Seasonal Naive sets this forecast directly equal to the observed count from 7 days earlier (2012-12-03 18:00:00)."
+    }
+  ],
+  "comparable_day_stats": {
+    "forecast_date": "2012-12-10",
+    "matching_tier": "exact_calendar_match",
+    "matching_criteria": "Complete historical days within prior 120 days matching holiday=0, weekend=0, season=4",
+    "comparable_day_count": 12,
+    "comparable_dates": [
+      "2012-11-20",
+      "2012-11-21",
+      "2012-11-23",
+      "2012-11-26",
+      "2012-11-27",
+      "2012-11-28",
+      "2012-11-30",
+      "2012-12-03",
+      "2012-12-04",
+      "2012-12-05",
+      "2012-12-06",
+      "2012-12-07"
+    ],
+    "reference_daily_total": 5301.33,
+    "reference_daily_median": 5317.5,
+    "hourly_reference_mean": {
+      "0": 34.67,
+      "1": 15.0,
+      "2": 7.33,
+      "3": 3.92,
+      "4": 6.92,
+      "5": 34.58,
+      "6": 113.17,
+      "7": 340.58,
+      "8": 598.33,
+      "9": 301.5,
+      "10": 152.25,
+      "11": 186.0,
+      "12": 257.08,
+      "13": 258.17,
+      "14": 249.67,
+      "15": 289.08,
+      "16": 376.17,
+      "17": 560.83,
+      "18": 518.17,
+      "19": 361.33,
+      "20": 241.42,
+      "21": 182.75,
+      "22": 127.92,
+      "23": 84.5
+    },
+    "fallback_used": false,
+    "insufficient_history": false
+  },
+  "reliability": {
+    "status": "Normal reliability",
+    "reasons": [
+      "Complete recent weekly history and sufficient comparable historical days support normal forecast reliability."
+    ],
+    "flags": [],
+    "is_calibrated_interval": false
+  },
+  "fact_sources": [
+    "seasonal_naive_period:168h"
+  ],
+  "reconciliation": {
+    "method": "exact_168h_lookup",
+    "reconciled": true
+  },
+  "model_limitations": [
+    "Copies demand directly from one week earlier; cannot adapt to holidays, recent trend shifts, or missing observations 168 hours prior."
+  ]
+}

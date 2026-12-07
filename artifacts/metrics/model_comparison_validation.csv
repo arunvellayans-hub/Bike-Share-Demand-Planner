@@ -1,0 +1,4 @@
+model,mae,rmse,peak_hour_mae,peak_hour_evaluable_count,prediction_coverage,evaluation_coverage,runtime_seconds,evaluable_count,total_forecast_count,common_subset_count,common_subset_mae,common_subset_rmse,common_subset_peak_hour_mae
+seasonal_naive,81.347561,127.817384,159.879518,83,0.979167,0.97619,0.067454,656,672,656,81.347561,127.817384,161.595238
+lightgbm,49.718288,78.404103,110.206953,84,1.0,0.997024,0.486609,670,672,656,50.12625,78.954869,110.237928
+holt_winters,62.486664,101.608092,103.997673,84,1.0,0.997024,214.407497,670,672,656,62.782476,102.325047,104.525873

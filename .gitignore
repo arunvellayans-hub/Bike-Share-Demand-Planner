@@ -1,0 +1,40 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE / OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs and local env files
+*.log
+.env
+.env.*
+
+# Generated processed data and runtime artifacts (tracked for full offline reproducibility)
+# data/processed/*
+# artifacts/forecasts/*
+# artifacts/explanations/*
+# artifacts/metrics/*
+# artifacts/models/*
+
+# Local backup archives
+*.zip

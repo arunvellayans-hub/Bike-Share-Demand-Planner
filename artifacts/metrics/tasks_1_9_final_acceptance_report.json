@@ -1,0 +1,84 @@
+{
+  "report_name": "Final Remediation and Acceptance Audit — Tasks 1-9",
+  "project": "Bike-Share Demand Planner",
+  "audit_timestamp": "2026-12-07T09:20:30Z",
+  "overall_status": "PASS",
+  "approved_for_task_10_dashboard": true,
+  "tasks_1_to_9_status": {
+    "task_1_setup_and_config": "COMPLETE",
+    "task_2_data_ingestion_and_splitting": "COMPLETE",
+    "task_3_feature_engineering": "COMPLETE",
+    "task_4_seasonal_naive": "COMPLETE",
+    "task_5_lightgbm": "COMPLETE",
+    "task_6_holt_winters": "COMPLETE",
+    "task_7_model_selection": "COMPLETE (FROZEN: lightgbm Config C)",
+    "task_8_explainability_engine": "COMPLETE",
+    "task_9_remediation_and_trust_audit": "COMPLETE (W1 CLOSED)"
+  },
+  "warnings_disposition": {
+    "W1": {
+      "title": "Clipped-prediction wording contradiction in operator_summary",
+      "classification": "Genuine defect (moderate)",
+      "disposition": "FIXED AND REGRESSION-TESTED",
+      "details": "Updated reliability.py to report clean model names and state that negative overnight raw predictions are floored to 0 rentals for display; updated templates.py to emit an explicit clipping disclosure when clipped_hours_count > 0 distinguishing displayed vs. unadjusted raw model totals, while omitting clipping prose when clipped_hours_count == 0."
+    },
+    "W2": {
+      "title": "Holt-Winters batch pre-generated JSON count (5/56 vs 56/56 on-demand)",
+      "classification": "Intentional architecture / CPU optimization",
+      "disposition": "DOCUMENTED AND VERIFIED ON DEMAND",
+      "details": "run_explainability_pipeline() pre-generates 5 representative demo_dates for Holt-Winters to keep batch runtime fast (~4-5s per origin). Verified on-demand ExplanationEngine generation across all 56 dates (28 validation + 28 test) for all 3 models (168 total origin explanations)."
+    },
+    "W3": {
+      "title": "Weather-forecast absence placement (model_limitations vs reliability.reasons)",
+      "classification": "Intentional design choice",
+      "disposition": "DOCUMENTED (NOT A DEFECT)",
+      "details": "Weather absence applies uniformly to all 56/56 dates due to leakage prevention; keeping it in model_limitations preserves the date-specific operational signal of reliability.status ('Normal reliability' vs 'Less reliable')."
+    },
+    "W4": {
+      "title": "Legacy 6-decimal parameters in frozen holt_winters_{validation,test}.json",
+      "classification": "Immutable historical artifact precision",
+      "disposition": "DOCUMENTED (FIXED FOR ALL NEW SERIALIZATIONS)",
+      "details": "Frozen metric JSONs retain 6-decimal rounding (<= 0.00102 diff across all 56 on-demand origins); HoltWintersForecaster.get_model_info() and reconstruct_holt_winters_from_metrics_json() serialize/restore full float64 (0.0 diff)."
+    }
+  },
+  "code_changes": [
+    "src/explainability/reliability.py",
+    "src/explainability/templates.py",
+    "tests/test_explanation_trust_audit.py",
+    "artifacts/explanations/{lightgbm,seasonal_naive,holt_winters}/*.json (regenerated)"
+  ],
+  "coverage_and_on_demand_support": {
+    "pre_generated_files": {"lightgbm": 56, "seasonal_naive": 56, "holt_winters": 5},
+    "on_demand_verified_dates": {"lightgbm": 56, "seasonal_naive": 56, "holt_winters": 56},
+    "deterministic_repeatability_verified": true,
+    "model_switch_isolation_verified": true,
+    "failed_explanation_no_stale_content_verified": true
+  },
+  "test_execution": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -v",
+    "passed": 55,
+    "failed": 0,
+    "xfailed": 0,
+    "skipped": 0,
+    "warnings": 24,
+    "warning_source": "Upstream statsmodels/tsa/statespace/mlemodel.py:174 NumPy 2.5 reshape DeprecationWarning",
+    "runtime_seconds": 137.32
+  },
+  "frozen_hashes_sha256_all_15_preserved": {
+    "artifacts/models/lightgbm_model.joblib": "629940d4c305da3cefb6158de3960ad8648754c0fba87061f563cb34f594b4ab",
+    "artifacts/models/lightgbm_config.json": "a793490fc16efa129c2686239c4d3ab1485aee168dc5eea7fe32ff62e7f0e4e6",
+    "artifacts/metrics/selection.json": "732b5862e80fb771ef04f7fa4a12043b28de3c1c6e3cbde079e67fb6084f9a14",
+    "artifacts/forecasts/lightgbm_validation.parquet": "057f5410c5e8a5dc2a8259863fe5857bd5e77f4273efd3635c26a2ce629bc4c3",
+    "artifacts/forecasts/lightgbm_test.parquet": "6d826d69ee80dfc77fffa9eebef892f232c63c5d8bf3434ee201a2accfbedd5a",
+    "artifacts/forecasts/seasonal_naive_validation.parquet": "495a29b41a2a3794634abcf59d4de50989ad8e6bbaaf9ca3cefade0cdc9503f3",
+    "artifacts/forecasts/seasonal_naive_test.parquet": "365d157f90d86f635b15abf6b139555f9bbf4d5e780f5556d63aba1e41a314f9",
+    "artifacts/forecasts/holt_winters_validation.parquet": "e968f8a4fe55ba8555e998c1ced11c96451404fbf160864083a61bde9e4d21fe",
+    "artifacts/forecasts/holt_winters_test.parquet": "fa26d1a5c80647a845457b18c176de43f0efda3b7e8d53d91c78cda2157436",
+    "artifacts/metrics/lightgbm_validation.json": "7e242305e82f6df59a75772deb676cab7ffa7eb571fb88dbfbddee8dca4f2c5f",
+    "artifacts/metrics/lightgbm_test.json": "7b2cd9e6323845317b7703642eda40040ca91a8b558866107378a4b62d479dd7",
+    "artifacts/metrics/seasonal_naive_validation.json": "44e7052253a0dab88aa8a5d3943c85d8487af31c5500bf4534f1644e52c505fd",
+    "artifacts/metrics/seasonal_naive_test.json": "96445b46563e2b0fe6901e2fa0f5a000c450ced716cb4b54400a9e4e77a53d12",
+    "artifacts/metrics/holt_winters_validation.json": "f2d35088f7e7bda3003759e1f1f1b07d9ca8b052f75044dcdf0c90836f6e4f1d",
+    "artifacts/metrics/holt_winters_test.json": "868efa1cdee4005296c2d1fa8be431fa89a5c759201ac41be61bd7d6d98044c2"
+  }
+}

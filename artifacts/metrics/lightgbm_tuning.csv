@@ -1,0 +1,4 @@
+config_name,n_estimators,learning_rate,num_leaves,max_depth,min_child_samples,mae,rmse,peak_hour_mae,peak_hour_evaluable_count,prediction_coverage,evaluation_coverage,runtime_seconds,selected
+Config A,200,0.05,15,-1,20,53.990483,83.696702,117.670772,84,1.0,0.997024,0.241943,False
+Config B,400,0.03,15,-1,30,52.629222,81.821345,113.99962,84,1.0,0.997024,0.446899,False
+Config C,300,0.05,31,-1,30,49.718288,78.404103,110.206953,84,1.0,0.997024,0.486609,True

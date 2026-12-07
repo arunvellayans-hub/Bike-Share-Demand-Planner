@@ -1,0 +1,172 @@
+project:
+  name: "Bike-Share Demand Planner"
+  random_seed: 42
+  frequency: "h"
+
+paths:
+  raw_data_dir: "data/raw"
+  raw_zip_path: "data/raw/bike+sharing+dataset.zip"
+  raw_hour_filename: "hour.csv"
+  raw_hour_csv: "data/raw/hour.csv"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  audit_report_path: "artifacts/data_audit_report.md"
+  models_dir: "artifacts/models"
+  forecasts_dir: "artifacts/forecasts"
+  explanations_dir: "artifacts/explanations"
+  metrics_dir: "artifacts/metrics"
+
+data:
+  date_col: "dteday"
+  hour_col: "hr"
+  timestamp_col: "timestamp"
+  target_col: "cnt"
+  expected_columns:
+    - "instant"
+    - "dteday"
+    - "season"
+    - "yr"
+    - "mnth"
+    - "hr"
+    - "holiday"
+    - "weekday"
+    - "workingday"
+    - "weathersit"
+    - "temp"
+    - "atemp"
+    - "hum"
+    - "windspeed"
+    - "casual"
+    - "registered"
+    - "cnt"
+  numeric_cols:
+    - "instant"
+    - "season"
+    - "yr"
+    - "mnth"
+    - "hr"
+    - "holiday"
+    - "weekday"
+    - "workingday"
+    - "weathersit"
+    - "temp"
+    - "atemp"
+    - "hum"
+    - "windspeed"
+    - "casual"
+    - "registered"
+    - "cnt"
+  leakage_cols:
+    - "casual"
+    - "registered"
+  known_future_calendar_cols:
+    - "season"
+    - "yr"
+    - "mnth"
+    - "hr"
+    - "holiday"
+    - "weekday"
+    - "workingday"
+  observed_only_weather_cols:
+    - "weathersit"
+    - "temp"
+    - "atemp"
+    - "hum"
+    - "windspeed"
+  missing_timestamp_policy: "keep_nan" # Missing hours must remain NaN, never 0
+
+split:
+  forecast_origin_hour: 0
+  horizon_hours: 24
+  validation_days: 28
+  test_days: 28
+
+features:
+  # All historical demand features strictly use observations with timestamp < forecast_origin
+  min_history_days: 1
+  lag_hours:
+    - 24
+    - 48
+    - 168
+  rolling_windows_days:
+    - 7
+    - 28
+  min_periods:
+    rolling_mean_7d_same_hour: 3
+    rolling_mean_28d_same_hour: 7
+    rolling_std_7d_same_hour: 2
+  sample_features_path: "data/processed/sample_features.parquet"
+  train_features_path: "data/processed/train_features.parquet"
+  validation_features_path: "data/processed/validation_features.parquet"
+  test_features_path: "data/processed/test_features.parquet"
+
+models:
+  candidates:
+    - "seasonal_naive"
+    - "lightgbm"
+    - "holt_winters"
+  seasonal_naive:
+    season_length_hours: 168
+  lightgbm:
+    objective: "regression"
+    metric: "mae"
+    random_state: 42
+    n_jobs: 1
+    tuning_configs:
+      - name: "Config A"
+        n_estimators: 200
+        learning_rate: 0.05
+        num_leaves: 15
+        max_depth: -1
+        min_child_samples: 20
+      - name: "Config B"
+        n_estimators: 400
+        learning_rate: 0.03
+        num_leaves: 15
+        max_depth: -1
+        min_child_samples: 30
+      - name: "Config C"
+        n_estimators: 300
+        learning_rate: 0.05
+        num_leaves: 31
+        max_depth: -1
+        min_child_samples: 30
+  holt_winters:
+    seasonal_periods: 168
+    history_window_days: 42
+    min_history_hours: 336
+    min_non_missing_observations: 168
+    maxiter: 15
+    tuning_configs:
+      - name: "Config A"
+        trend: true
+        damped_trend: false
+        seasonal: "add"
+        seasonal_periods: 168
+      - name: "Config B"
+        trend: true
+        damped_trend: true
+        seasonal: "add"
+        seasonal_periods: 168
+      - name: "Config C"
+        trend: false
+        damped_trend: false
+        seasonal: "add"
+        seasonal_periods: 168
+
+evaluation:
+  exclude_missing_actuals: true
+  report_coverage: true
+  primary_metric: "mae"
+  metrics:
+    - "mae"
+    - "rmse"
+    - "wape"
+    - "coverage"
+
+explainability:
+  method: "lightgbm_pred_contrib"
+  top_k_features: 10
+
+dashboard:
+  allow_runtime_training: false

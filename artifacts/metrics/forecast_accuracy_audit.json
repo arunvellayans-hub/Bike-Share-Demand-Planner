@@ -1,0 +1,1320 @@
+{
+  "phase1_inventory": {
+    "missing_expected_files": [],
+    "lightgbm_sha256_actual": "sha256:629940d4c305da3cefb6158de3960ad8648754c0fba87061f563cb34f594b4ab",
+    "lightgbm_sha256_selection": "sha256:629940d4c305da3cefb6158de3960ad8648754c0fba87061f563cb34f594b4ab",
+    "lightgbm_hash_match": true,
+    "forecast_checks": {
+      "seasonal_naive/validation": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "seasonal_naive"
+        ]
+      },
+      "seasonal_naive/test": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "seasonal_naive"
+        ]
+      },
+      "lightgbm/validation": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "lightgbm"
+        ]
+      },
+      "lightgbm/test": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "lightgbm"
+        ]
+      },
+      "holt_winters/validation": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "holt_winters"
+        ]
+      },
+      "holt_winters/test": {
+        "rows": 672,
+        "unique_targets": 672,
+        "monotonic_targets": true,
+        "all_midnight_origins": true,
+        "all_24_per_origin": true,
+        "wrong_origin_count": 0,
+        "model_name_col": [
+          "holt_winters"
+        ]
+      }
+    },
+    "note_model_persistence": "LightGBM has a serialized .joblib artifact in artifacts/models/. Seasonal Naive (parameterless) and Holt-Winters store model metadata/learned smoothing parameters in artifacts/metrics/{model}_{split}.json rather than artifacts/models/*.joblib."
+  },
+  "phase2_independent_metrics": {
+    "full": {
+      "validation": {
+        "seasonal_naive": {
+          "expected_count": 672,
+          "valid_predictions": 658,
+          "missing_predictions": 14,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 656,
+          "prediction_coverage": 0.979167,
+          "evaluation_coverage": 0.97619,
+          "mae": 81.347561,
+          "rmse": 127.817384,
+          "peak_hour_mae": 159.879518,
+          "peak_hour_evaluable": 83,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "fit_runtime_seconds": 0.0,
+            "predict_runtime_seconds": 0.067454,
+            "reported_runtime_seconds": 0.067454
+          }
+        },
+        "lightgbm": {
+          "expected_count": 672,
+          "valid_predictions": 672,
+          "missing_predictions": 0,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 670,
+          "prediction_coverage": 1.0,
+          "evaluation_coverage": 0.997024,
+          "mae": 49.718288,
+          "rmse": 78.404103,
+          "peak_hour_mae": 110.206953,
+          "peak_hour_evaluable": 84,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "fit_runtime_seconds": 0.470772,
+            "predict_runtime_seconds": 0.015837,
+            "reported_runtime_seconds": 0.486609
+          }
+        },
+        "holt_winters": {
+          "expected_count": 672,
+          "valid_predictions": 672,
+          "missing_predictions": 0,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 670,
+          "prediction_coverage": 1.0,
+          "evaluation_coverage": 0.997024,
+          "mae": 62.486664,
+          "rmse": 101.608092,
+          "peak_hour_mae": 103.997673,
+          "peak_hour_evaluable": 84,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "param_estimation_runtime_seconds": 31.185507,
+            "fit_runtime_seconds": 213.16621,
+            "forecast_runtime_seconds": 1.241287,
+            "reported_runtime_seconds": 214.407497
+          }
+        }
+      },
+      "test": {
+        "seasonal_naive": {
+          "expected_count": 672,
+          "valid_predictions": 670,
+          "missing_predictions": 2,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 668,
+          "prediction_coverage": 0.997024,
+          "evaluation_coverage": 0.994048,
+          "mae": 63.056886,
+          "rmse": 110.348224,
+          "peak_hour_mae": 116.940476,
+          "peak_hour_evaluable": 84,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "fit_runtime_seconds": 0.0,
+            "predict_runtime_seconds": 0.073675,
+            "reported_runtime_seconds": 0.073675
+          }
+        },
+        "lightgbm": {
+          "expected_count": 672,
+          "valid_predictions": 672,
+          "missing_predictions": 0,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 670,
+          "prediction_coverage": 1.0,
+          "evaluation_coverage": 0.997024,
+          "mae": 40.734185,
+          "rmse": 65.290216,
+          "peak_hour_mae": 80.527045,
+          "peak_hour_evaluable": 84,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "fit_runtime_seconds": 0.470772,
+            "predict_runtime_seconds": 0.014534,
+            "reported_runtime_seconds": 0.014534
+          }
+        },
+        "holt_winters": {
+          "expected_count": 672,
+          "valid_predictions": 672,
+          "missing_predictions": 0,
+          "valid_actuals": 670,
+          "missing_actuals": 2,
+          "evaluable_count": 670,
+          "prediction_coverage": 1.0,
+          "evaluation_coverage": 0.997024,
+          "mae": 59.271425,
+          "rmse": 102.18464,
+          "peak_hour_mae": 90.73987,
+          "peak_hour_evaluable": 84,
+          "peak_hour_total": 84,
+          "runtime_info": {
+            "param_estimation_runtime_seconds": null,
+            "fit_runtime_seconds": 248.599665,
+            "forecast_runtime_seconds": 1.206774,
+            "reported_runtime_seconds": 249.806439
+          }
+        }
+      }
+    },
+    "common": {
+      "validation": {
+        "common_count": 656,
+        "models": {
+          "seasonal_naive": {
+            "mae": 81.347561,
+            "rmse": 127.817384,
+            "peak_hour_mae": 161.595238,
+            "peak_hour_count": 84
+          },
+          "lightgbm": {
+            "mae": 50.12625,
+            "rmse": 78.954869,
+            "peak_hour_mae": 110.237928,
+            "peak_hour_count": 84
+          },
+          "holt_winters": {
+            "mae": 62.782476,
+            "rmse": 102.325047,
+            "peak_hour_mae": 104.525873,
+            "peak_hour_count": 84
+          }
+        }
+      },
+      "test": {
+        "common_count": 668,
+        "models": {
+          "seasonal_naive": {
+            "mae": 63.056886,
+            "rmse": 110.348224,
+            "peak_hour_mae": 116.940476,
+            "peak_hour_count": 84
+          },
+          "lightgbm": {
+            "mae": 40.841414,
+            "rmse": 65.387292,
+            "peak_hour_mae": 80.527045,
+            "peak_hour_count": 84
+          },
+          "holt_winters": {
+            "mae": 59.408471,
+            "rmse": 102.334831,
+            "peak_hour_mae": 90.73987,
+            "peak_hour_count": 84
+          }
+        }
+      }
+    },
+    "discrepancies": []
+  },
+  "phase3_anomalies": {
+    "seasonal_naive/validation": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 0,
+      "min_prediction": 1.0,
+      "max_prediction": 724.0,
+      "negative_samples": [],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 14,
+      "missing_prediction_timestamps": [
+        "2012-11-06 00:00:00",
+        "2012-11-06 01:00:00",
+        "2012-11-06 02:00:00",
+        "2012-11-06 03:00:00",
+        "2012-11-06 04:00:00",
+        "2012-11-06 05:00:00",
+        "2012-11-06 06:00:00",
+        "2012-11-06 07:00:00",
+        "2012-11-06 08:00:00",
+        "2012-11-06 09:00:00",
+        "2012-11-06 10:00:00",
+        "2012-11-06 11:00:00",
+        "2012-11-06 12:00:00",
+        "2012-11-15 03:00:00"
+      ],
+      "abrupt_jumps_gt_400_count": 0,
+      "abrupt_jump_samples": [],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    },
+    "seasonal_naive/test": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 0,
+      "min_prediction": 1.0,
+      "max_prediction": 759.0,
+      "negative_samples": [],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 2,
+      "missing_prediction_timestamps": [
+        "2012-12-06 03:00:00",
+        "2012-12-31 04:00:00"
+      ],
+      "abrupt_jumps_gt_400_count": 2,
+      "abrupt_jump_samples": [
+        {
+          "timestamp": "2012-12-10 09:00:00",
+          "prev_pred": 731.0,
+          "pred": 308.0,
+          "jump": 423.0,
+          "actual": 284.0
+        },
+        {
+          "timestamp": "2012-12-19 09:00:00",
+          "prev_pred": 688.0,
+          "pred": 285.0,
+          "jump": 403.0,
+          "actual": 317.0
+        }
+      ],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    },
+    "lightgbm/validation": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 6,
+      "min_prediction": -3.8601,
+      "max_prediction": 727.3254,
+      "negative_samples": [
+        {
+          "timestamp": "2012-11-06 02:00:00",
+          "prediction": -3.2413,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-06 03:00:00",
+          "prediction": -3.8601,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-11-15 03:00:00",
+          "prediction": -3.6736,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-27 02:00:00",
+          "prediction": -0.1561,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-27 03:00:00",
+          "prediction": -1.2295,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-11-27 04:00:00",
+          "prediction": -2.0862,
+          "actual": 5.0
+        }
+      ],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 0,
+      "missing_prediction_timestamps": [],
+      "abrupt_jumps_gt_400_count": 0,
+      "abrupt_jump_samples": [],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    },
+    "lightgbm/test": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 11,
+      "min_prediction": -8.6991,
+      "max_prediction": 687.0603,
+      "negative_samples": [
+        {
+          "timestamp": "2012-12-06 03:00:00",
+          "prediction": -4.1711,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-06 04:00:00",
+          "prediction": -0.2278,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-07 03:00:00",
+          "prediction": -0.5832,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-07 04:00:00",
+          "prediction": -0.0012,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-12-23 07:00:00",
+          "prediction": -8.6991,
+          "actual": 19.0
+        },
+        {
+          "timestamp": "2012-12-24 03:00:00",
+          "prediction": -1.0832,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-25 04:00:00",
+          "prediction": -4.8879,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-12-26 03:00:00",
+          "prediction": -2.795,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-27 02:00:00",
+          "prediction": -2.6175,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-27 03:00:00",
+          "prediction": -2.7787,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-12-27 04:00:00",
+          "prediction": -2.5506,
+          "actual": 3.0
+        }
+      ],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 0,
+      "missing_prediction_timestamps": [],
+      "abrupt_jumps_gt_400_count": 1,
+      "abrupt_jump_samples": [
+        {
+          "timestamp": "2012-12-10 17:00:00",
+          "prev_pred": 281.77,
+          "pred": 687.06,
+          "jump": 405.29,
+          "actual": 616.0
+        }
+      ],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    },
+    "holt_winters/validation": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 77,
+      "min_prediction": -77.3637,
+      "max_prediction": 968.5366,
+      "negative_samples": [
+        {
+          "timestamp": "2012-11-06 00:00:00",
+          "prediction": -12.5729,
+          "actual": 19.0
+        },
+        {
+          "timestamp": "2012-11-06 01:00:00",
+          "prediction": -41.4866,
+          "actual": 8.0
+        },
+        {
+          "timestamp": "2012-11-06 02:00:00",
+          "prediction": -48.3988,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-06 03:00:00",
+          "prediction": -51.9109,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-11-06 04:00:00",
+          "prediction": -47.2229,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-11-06 05:00:00",
+          "prediction": -13.135,
+          "actual": 41.0
+        },
+        {
+          "timestamp": "2012-11-08 00:00:00",
+          "prediction": -22.3714,
+          "actual": 15.0
+        },
+        {
+          "timestamp": "2012-11-08 01:00:00",
+          "prediction": -63.6131,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-08 02:00:00",
+          "prediction": -69.8627,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-11-08 03:00:00",
+          "prediction": -77.1131,
+          "actual": null
+        },
+        {
+          "timestamp": "2012-11-08 04:00:00",
+          "prediction": -77.3637,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-08 05:00:00",
+          "prediction": -38.1142,
+          "actual": 35.0
+        },
+        {
+          "timestamp": "2012-11-09 01:00:00",
+          "prediction": -17.2674,
+          "actual": 20.0
+        },
+        {
+          "timestamp": "2012-11-09 02:00:00",
+          "prediction": -33.3513,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-09 03:00:00",
+          "prediction": -37.769,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-11-09 04:00:00",
+          "prediction": -38.0202,
+          "actual": 14.0
+        },
+        {
+          "timestamp": "2012-11-09 05:00:00",
+          "prediction": -8.6047,
+          "actual": 27.0
+        },
+        {
+          "timestamp": "2012-11-13 00:00:00",
+          "prediction": -3.2993,
+          "actual": 23.0
+        },
+        {
+          "timestamp": "2012-11-13 01:00:00",
+          "prediction": -24.1267,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-13 02:00:00",
+          "prediction": -32.3513,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-11-13 03:00:00",
+          "prediction": -33.5757,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-13 04:00:00",
+          "prediction": -28.9999,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-11-14 01:00:00",
+          "prediction": -5.2455,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-14 02:00:00",
+          "prediction": -13.7914,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-11-14 03:00:00",
+          "prediction": -27.5045,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-14 04:00:00",
+          "prediction": -27.0509,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-11-15 03:00:00",
+          "prediction": -6.4117,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-15 04:00:00",
+          "prediction": -1.9322,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-18 04:00:00",
+          "prediction": -2.1826,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-18 05:00:00",
+          "prediction": -3.5583,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-19 02:00:00",
+          "prediction": -7.9567,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-19 03:00:00",
+          "prediction": -12.8261,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-19 04:00:00",
+          "prediction": -9.6953,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-20 01:00:00",
+          "prediction": -16.2375,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-11-20 02:00:00",
+          "prediction": -21.521,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-20 03:00:00",
+          "prediction": -24.6043,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-20 04:00:00",
+          "prediction": -20.2875,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-11-21 01:00:00",
+          "prediction": -8.0266,
+          "actual": 14.0
+        },
+        {
+          "timestamp": "2012-11-21 02:00:00",
+          "prediction": -16.7747,
+          "actual": 8.0
+        },
+        {
+          "timestamp": "2012-11-21 03:00:00",
+          "prediction": -29.5235,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-21 04:00:00",
+          "prediction": -29.6056,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-22 01:00:00",
+          "prediction": -14.4186,
+          "actual": 42.0
+        },
+        {
+          "timestamp": "2012-11-22 02:00:00",
+          "prediction": -20.3354,
+          "actual": 18.0
+        },
+        {
+          "timestamp": "2012-11-22 03:00:00",
+          "prediction": -29.3321,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-11-22 04:00:00",
+          "prediction": -25.6716,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-11-23 00:00:00",
+          "prediction": -13.5969,
+          "actual": 32.0
+        },
+        {
+          "timestamp": "2012-11-23 01:00:00",
+          "prediction": -48.8619,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-11-23 02:00:00",
+          "prediction": -61.9698,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-23 03:00:00",
+          "prediction": -67.7454,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-11-23 04:00:00",
+          "prediction": -67.3544,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-11-23 05:00:00",
+          "prediction": -39.9635,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-24 02:00:00",
+          "prediction": -3.925,
+          "actual": 32.0
+        },
+        {
+          "timestamp": "2012-11-24 03:00:00",
+          "prediction": -43.2028,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-11-24 04:00:00",
+          "prediction": -54.6474,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-11-24 05:00:00",
+          "prediction": -56.0919,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-11-24 06:00:00",
+          "prediction": -42.0365,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-25 03:00:00",
+          "prediction": -37.3546,
+          "actual": 8.0
+        },
+        {
+          "timestamp": "2012-11-25 04:00:00",
+          "prediction": -65.4925,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-11-25 05:00:00",
+          "prediction": -66.7971,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-11-25 06:00:00",
+          "prediction": -56.7683,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-11-25 07:00:00",
+          "prediction": -24.7395,
+          "actual": 21.0
+        },
+        {
+          "timestamp": "2012-11-25 23:00:00",
+          "prediction": -14.6127,
+          "actual": 41.0
+        },
+        {
+          "timestamp": "2012-11-26 01:00:00",
+          "prediction": -1.8206,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-26 02:00:00",
+          "prediction": -12.9593,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-26 03:00:00",
+          "prediction": -17.4981,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-26 04:00:00",
+          "prediction": -11.8371,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-11-27 00:00:00",
+          "prediction": -2.0283,
+          "actual": 26.0
+        },
+        {
+          "timestamp": "2012-11-27 01:00:00",
+          "prediction": -22.1831,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-11-27 02:00:00",
+          "prediction": -27.939,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-27 03:00:00",
+          "prediction": -30.8949,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-11-27 04:00:00",
+          "prediction": -26.6508,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-11-28 01:00:00",
+          "prediction": -2.6126,
+          "actual": 12.0
+        },
+        {
+          "timestamp": "2012-11-28 02:00:00",
+          "prediction": -12.4434,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-11-28 03:00:00",
+          "prediction": -25.9416,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-11-28 04:00:00",
+          "prediction": -24.7732,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-12-01 04:00:00",
+          "prediction": -4.8845,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-01 05:00:00",
+          "prediction": -6.3692,
+          "actual": 13.0
+        }
+      ],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 0,
+      "missing_prediction_timestamps": [],
+      "abrupt_jumps_gt_400_count": 4,
+      "abrupt_jump_samples": [
+        {
+          "timestamp": "2012-11-07 09:00:00",
+          "prev_pred": 857.93,
+          "pred": 422.7,
+          "jump": 435.23,
+          "actual": 368.0
+        },
+        {
+          "timestamp": "2012-11-07 17:00:00",
+          "prev_pred": 558.93,
+          "pred": 968.54,
+          "jump": 409.6,
+          "actual": 517.0
+        },
+        {
+          "timestamp": "2012-11-08 09:00:00",
+          "prev_pred": 684.8,
+          "pred": 265.88,
+          "jump": 418.92,
+          "actual": 275.0
+        },
+        {
+          "timestamp": "2012-11-15 09:00:00",
+          "prev_pred": 739.06,
+          "pred": 331.19,
+          "jump": 407.88,
+          "actual": 323.0
+        }
+      ],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    },
+    "holt_winters/test": {
+      "dtype_prediction": "float64",
+      "inf_count": 0,
+      "unexpected_nan_when_available": 0,
+      "negative_count": 70,
+      "min_prediction": -69.3245,
+      "max_prediction": 666.3988,
+      "negative_samples": [
+        {
+          "timestamp": "2012-12-10 03:00:00",
+          "prediction": -4.1121,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-12-12 01:00:00",
+          "prediction": -9.4751,
+          "actual": 21.0
+        },
+        {
+          "timestamp": "2012-12-12 02:00:00",
+          "prediction": -17.6655,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-12 03:00:00",
+          "prediction": -29.1898,
+          "actual": 10.0
+        },
+        {
+          "timestamp": "2012-12-12 04:00:00",
+          "prediction": -27.0475,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-12-17 01:00:00",
+          "prediction": -7.6813,
+          "actual": 15.0
+        },
+        {
+          "timestamp": "2012-12-17 02:00:00",
+          "prediction": -13.2148,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-17 03:00:00",
+          "prediction": -17.2487,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-17 04:00:00",
+          "prediction": -11.9494,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-18 01:00:00",
+          "prediction": -18.2585,
+          "actual": 15.0
+        },
+        {
+          "timestamp": "2012-12-18 02:00:00",
+          "prediction": -23.8031,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-18 03:00:00",
+          "prediction": -25.5148,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-18 04:00:00",
+          "prediction": -22.2266,
+          "actual": 8.0
+        },
+        {
+          "timestamp": "2012-12-21 00:00:00",
+          "prediction": -25.5106,
+          "actual": 17.0
+        },
+        {
+          "timestamp": "2012-12-21 01:00:00",
+          "prediction": -54.2213,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-21 02:00:00",
+          "prediction": -65.7725,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-21 03:00:00",
+          "prediction": -69.3245,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-21 04:00:00",
+          "prediction": -67.8765,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-12-21 05:00:00",
+          "prediction": -46.762,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-12-22 02:00:00",
+          "prediction": -8.7611,
+          "actual": 23.0
+        },
+        {
+          "timestamp": "2012-12-22 03:00:00",
+          "prediction": -41.3217,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-22 04:00:00",
+          "prediction": -54.7157,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-22 05:00:00",
+          "prediction": -53.6098,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-22 06:00:00",
+          "prediction": -43.8372,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-12-22 07:00:00",
+          "prediction": -7.3979,
+          "actual": 20.0
+        },
+        {
+          "timestamp": "2012-12-23 03:00:00",
+          "prediction": -32.7511,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-23 04:00:00",
+          "prediction": -59.1602,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-12-23 05:00:00",
+          "prediction": -59.7358,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-12-23 06:00:00",
+          "prediction": -56.3115,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-23 07:00:00",
+          "prediction": -33.2205,
+          "actual": 19.0
+        },
+        {
+          "timestamp": "2012-12-23 23:00:00",
+          "prediction": -12.4315,
+          "actual": 25.0
+        },
+        {
+          "timestamp": "2012-12-24 01:00:00",
+          "prediction": -3.6555,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-12-24 02:00:00",
+          "prediction": -10.5567,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-24 03:00:00",
+          "prediction": -14.6248,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-24 04:00:00",
+          "prediction": -11.0262,
+          "actual": null
+        },
+        {
+          "timestamp": "2012-12-25 00:00:00",
+          "prediction": -26.6303,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-12-25 01:00:00",
+          "prediction": -45.0502,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-12-25 02:00:00",
+          "prediction": -50.9744,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-25 03:00:00",
+          "prediction": -53.399,
+          "actual": null
+        },
+        {
+          "timestamp": "2012-12-25 04:00:00",
+          "prediction": -50.157,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-12-25 05:00:00",
+          "prediction": -23.0816,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-26 00:00:00",
+          "prediction": -15.8889,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-26 01:00:00",
+          "prediction": -32.6812,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-26 02:00:00",
+          "prediction": -41.8104,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-12-26 03:00:00",
+          "prediction": -41.7733,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-26 04:00:00",
+          "prediction": -40.403,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-26 05:00:00",
+          "prediction": -10.0327,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-12-27 00:00:00",
+          "prediction": -21.4084,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-27 01:00:00",
+          "prediction": -37.2297,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-27 02:00:00",
+          "prediction": -50.0559,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-27 03:00:00",
+          "prediction": -46.4569,
+          "actual": 1.0
+        },
+        {
+          "timestamp": "2012-12-27 04:00:00",
+          "prediction": -53.5383,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-27 05:00:00",
+          "prediction": -28.8692,
+          "actual": 11.0
+        },
+        {
+          "timestamp": "2012-12-28 00:00:00",
+          "prediction": -0.8331,
+          "actual": 25.0
+        },
+        {
+          "timestamp": "2012-12-28 01:00:00",
+          "prediction": -25.148,
+          "actual": 9.0
+        },
+        {
+          "timestamp": "2012-12-28 02:00:00",
+          "prediction": -36.4669,
+          "actual": 5.0
+        },
+        {
+          "timestamp": "2012-12-28 03:00:00",
+          "prediction": -39.6196,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-28 04:00:00",
+          "prediction": -38.6057,
+          "actual": 4.0
+        },
+        {
+          "timestamp": "2012-12-28 05:00:00",
+          "prediction": -18.5918,
+          "actual": 15.0
+        },
+        {
+          "timestamp": "2012-12-29 03:00:00",
+          "prediction": -14.7892,
+          "actual": 6.0
+        },
+        {
+          "timestamp": "2012-12-29 04:00:00",
+          "prediction": -26.266,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-29 05:00:00",
+          "prediction": -25.9095,
+          "actual": 3.0
+        },
+        {
+          "timestamp": "2012-12-29 06:00:00",
+          "prediction": -15.8863,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-30 03:00:00",
+          "prediction": -28.3314,
+          "actual": 15.0
+        },
+        {
+          "timestamp": "2012-12-30 04:00:00",
+          "prediction": -49.4591,
+          "actual": 7.0
+        },
+        {
+          "timestamp": "2012-12-30 05:00:00",
+          "prediction": -49.9201,
+          "actual": 2.0
+        },
+        {
+          "timestamp": "2012-12-30 06:00:00",
+          "prediction": -47.2144,
+          "actual": 8.0
+        },
+        {
+          "timestamp": "2012-12-30 07:00:00",
+          "prediction": -30.6754,
+          "actual": 13.0
+        },
+        {
+          "timestamp": "2012-12-30 23:00:00",
+          "prediction": -16.5511,
+          "actual": 49.0
+        },
+        {
+          "timestamp": "2012-12-31 04:00:00",
+          "prediction": -10.6049,
+          "actual": 3.0
+        }
+      ],
+      "zero_count": 0,
+      "above_train_max_count": 0,
+      "missing_prediction_count": 0,
+      "missing_prediction_timestamps": [],
+      "abrupt_jumps_gt_400_count": 0,
+      "abrupt_jump_samples": [],
+      "constant_runs_ge_3_count": 0,
+      "repeated_24h_profiles_count": 0
+    }
+  },
+  "phase4_leakage": {
+    "train_leakage_audit": {
+      "checked_origins": 674,
+      "max_source_timestamp": "2012-11-04 23:00:00",
+      "leakage_free": true
+    },
+    "validation_leakage_audit": {
+      "checked_origins": 28,
+      "max_source_timestamp": "2012-12-02 23:00:00",
+      "leakage_free": true
+    },
+    "test_leakage_audit": {
+      "checked_origins": 28,
+      "max_source_timestamp": "2012-12-30 23:00:00",
+      "leakage_free": true
+    },
+    "stress_tests_passed": true
+  },
+  "phase5_and_6_reproducibility": {
+    "seasonal_naive": {
+      "validation": {
+        "exact_168h_raw_max_diff": 0.0,
+        "sample_repro_max_abs_diff": 0.0,
+        "sample_repro_mean_abs_diff": 0.0
+      },
+      "test": {
+        "exact_168h_raw_max_diff": 0.0,
+        "sample_repro_max_abs_diff": 0.0,
+        "sample_repro_mean_abs_diff": 0.0
+      }
+    },
+    "lightgbm": {
+      "validation": {
+        "sample_count": 672,
+        "repro_max_abs_diff": 0.0,
+        "repro_mean_abs_diff": 0.0,
+        "pred_contrib_max_diff": 2.5011104298755527e-12
+      },
+      "test": {
+        "sample_count": 672,
+        "repro_max_abs_diff": 0.0,
+        "repro_mean_abs_diff": 0.0,
+        "pred_contrib_max_diff": 2.3874235921539366e-12
+      }
+    },
+    "holt_winters": {
+      "validation": {
+        "sample_origins": [
+          "2012-11-06",
+          "2012-11-14",
+          "2012-11-22"
+        ],
+        "repro_max_abs_diff": 0.00040821,
+        "repro_mean_abs_diff": 0.00010556
+      },
+      "test": {
+        "sample_origins": [
+          "2012-12-04",
+          "2012-12-12",
+          "2012-12-25"
+        ],
+        "repro_max_abs_diff": 0.00057917,
+        "repro_mean_abs_diff": 0.00019093
+      }
+    }
+  }
+}

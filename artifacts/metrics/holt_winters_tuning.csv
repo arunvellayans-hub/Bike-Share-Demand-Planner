@@ -1,0 +1,4 @@
+config_name,trend,damped_trend,seasonal,seasonal_periods,initialization_method,mae,rmse,peak_hour_mae,peak_hour_evaluable_count,prediction_coverage,evaluation_coverage,fit_runtime_seconds,forecast_runtime_seconds,runtime_seconds,fit_failure_count,selected
+Config A,add,False,add,168,known (nan-safe),62.486664,101.608092,103.997673,84,1.0,0.997024,213.16621,1.241287,214.407497,0,True
+Config B,add,True,add,168,known (nan-safe),62.796058,102.040784,104.586455,84,1.0,0.997024,271.987729,1.20915,273.196879,0,False
+Config C,none,False,add,168,known (nan-safe),62.779046,102.021239,104.561648,84,1.0,0.997024,153.888672,1.216019,155.104691,0,False

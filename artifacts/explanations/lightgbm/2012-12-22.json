@@ -1,0 +1,499 @@
+{
+  "explanation_version": "1.0.0",
+  "forecast_origin": "2012-12-22 00:00:00",
+  "forecast_date": "2012-12-22",
+  "model_identifier": "lightgbm",
+  "model_version": "Config C",
+  "calendar_profile": {
+    "is_holiday": 0,
+    "is_weekend": 1,
+    "is_workingday": 0,
+    "season": 1
+  },
+  "predicted_values": [
+    {
+      "target_timestamp": "2012-12-22 00:00:00",
+      "hour": 0,
+      "prediction": 62.0715,
+      "raw_prediction": 62.0715,
+      "display_prediction": 62.0715,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 01:00:00",
+      "hour": 1,
+      "prediction": 58.8747,
+      "raw_prediction": 58.8747,
+      "display_prediction": 58.8747,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 02:00:00",
+      "hour": 2,
+      "prediction": 51.4835,
+      "raw_prediction": 51.4835,
+      "display_prediction": 51.4835,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 03:00:00",
+      "hour": 3,
+      "prediction": 14.165,
+      "raw_prediction": 14.165,
+      "display_prediction": 14.165,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 04:00:00",
+      "hour": 4,
+      "prediction": 4.142,
+      "raw_prediction": 4.142,
+      "display_prediction": 4.142,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 05:00:00",
+      "hour": 5,
+      "prediction": 4.7047,
+      "raw_prediction": 4.7047,
+      "display_prediction": 4.7047,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 06:00:00",
+      "hour": 6,
+      "prediction": 14.9847,
+      "raw_prediction": 14.9847,
+      "display_prediction": 14.9847,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 07:00:00",
+      "hour": 7,
+      "prediction": 39.2706,
+      "raw_prediction": 39.2706,
+      "display_prediction": 39.2706,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 08:00:00",
+      "hour": 8,
+      "prediction": 129.4696,
+      "raw_prediction": 129.4696,
+      "display_prediction": 129.4696,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 09:00:00",
+      "hour": 9,
+      "prediction": 130.7046,
+      "raw_prediction": 130.7046,
+      "display_prediction": 130.7046,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 10:00:00",
+      "hour": 10,
+      "prediction": 188.1606,
+      "raw_prediction": 188.1606,
+      "display_prediction": 188.1606,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 11:00:00",
+      "hour": 11,
+      "prediction": 241.5473,
+      "raw_prediction": 241.5473,
+      "display_prediction": 241.5473,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 12:00:00",
+      "hour": 12,
+      "prediction": 253.0338,
+      "raw_prediction": 253.0338,
+      "display_prediction": 253.0338,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 13:00:00",
+      "hour": 13,
+      "prediction": 263.0218,
+      "raw_prediction": 263.0218,
+      "display_prediction": 263.0218,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 14:00:00",
+      "hour": 14,
+      "prediction": 237.8219,
+      "raw_prediction": 237.8219,
+      "display_prediction": 237.8219,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 15:00:00",
+      "hour": 15,
+      "prediction": 255.3322,
+      "raw_prediction": 255.3322,
+      "display_prediction": 255.3322,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 16:00:00",
+      "hour": 16,
+      "prediction": 264.7737,
+      "raw_prediction": 264.7737,
+      "display_prediction": 264.7737,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 17:00:00",
+      "hour": 17,
+      "prediction": 252.1007,
+      "raw_prediction": 252.1007,
+      "display_prediction": 252.1007,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 18:00:00",
+      "hour": 18,
+      "prediction": 208.2402,
+      "raw_prediction": 208.2402,
+      "display_prediction": 208.2402,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 19:00:00",
+      "hour": 19,
+      "prediction": 99.8833,
+      "raw_prediction": 99.8833,
+      "display_prediction": 99.8833,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 20:00:00",
+      "hour": 20,
+      "prediction": 100.0755,
+      "raw_prediction": 100.0755,
+      "display_prediction": 100.0755,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 21:00:00",
+      "hour": 21,
+      "prediction": 102.1338,
+      "raw_prediction": 102.1338,
+      "display_prediction": 102.1338,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 22:00:00",
+      "hour": 22,
+      "prediction": 91.0477,
+      "raw_prediction": 91.0477,
+      "display_prediction": 91.0477,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    },
+    {
+      "target_timestamp": "2012-12-22 23:00:00",
+      "hour": 23,
+      "prediction": 62.6952,
+      "raw_prediction": 62.6952,
+      "display_prediction": 62.6952,
+      "was_clipped": false,
+      "display_status": "Available",
+      "prediction_available": true
+    }
+  ],
+  "daily_explanation": {
+    "predicted_daily_total": 3129.74,
+    "raw_predicted_daily_total": 3129.74,
+    "clipped_hours_count": 0,
+    "comparable_reference_total": 4655.83,
+    "difference_in_rentals": -1526.09,
+    "percentage_difference": -32.8,
+    "comparison_direction": "lower than",
+    "main_factors": [
+      {
+        "internal_key": "month",
+        "display_label": "time of year",
+        "effect_value": -754.36,
+        "direction": "negative",
+        "source_reference": "lightgbm_pred_contrib:month"
+      },
+      {
+        "internal_key": "day_of_month",
+        "display_label": "time within the month",
+        "effect_value": -303.17,
+        "direction": "negative",
+        "source_reference": "lightgbm_pred_contrib:day_of_month"
+      },
+      {
+        "internal_key": "rolling_mean_28d_same_hour",
+        "display_label": "recent 28-day baseline ridership at this hour",
+        "effect_value": 289.1,
+        "direction": "positive",
+        "source_reference": "lightgbm_pred_contrib:rolling_mean_28d_same_hour"
+      },
+      {
+        "internal_key": "lag_24",
+        "display_label": "yesterday's ridership at the same hour",
+        "effect_value": -287.73,
+        "direction": "negative",
+        "source_reference": "lightgbm_pred_contrib:lag_24"
+      },
+      {
+        "internal_key": "season",
+        "display_label": "seasonal period",
+        "effect_value": -155.04,
+        "direction": "negative",
+        "source_reference": "lightgbm_pred_contrib:season"
+      }
+    ],
+    "reliability_status": "Less reliable",
+    "reliability_reasons": [
+      "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
+      "Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%)."
+    ],
+    "operator_summary": "For 2012-12-22, LightGBM forecasts 3,130 total bike rentals. This is lower than the 12-day comparable historical average of 4,656 rentals (difference: -1,526 rentals, -32.8%). Strongest upward model drivers relative to the baseline: recent 28-day baseline ridership at this hour (+289 rentals); recent 7-day average ridership at this hour (+30 rentals). Strongest downward model drivers relative to the baseline: time of year (-754 rentals); time within the month (-303 rentals). Reliability assessment: Less reliable. Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches. Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%).",
+    "operator_recommendation": "Operational heuristic (not a learned model output): prioritize system-wide fleet rebalancing 1-2 hours ahead of predicted peak hours (16:00, 13:00, 15:00), while keeping a flexible crew on standby because forecast reliability is reduced (Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches; Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%))."
+  },
+  "top_three_peaks": [
+    {
+      "rank": 1,
+      "hour": 16,
+      "target_timestamp": "2012-12-22 16:00:00",
+      "predicted_rentals": 264.77,
+      "raw_predicted_rentals": 264.77,
+      "comparable_hour_reference": 413.0,
+      "difference_vs_comparable": -148.23,
+      "top_factors": [
+        {
+          "internal_key": "lag_168",
+          "display_label": "last week's ridership at the same hour",
+          "effect_value": 72.87,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:lag_168"
+        },
+        {
+          "internal_key": "rolling_mean_28d_same_hour",
+          "display_label": "recent 28-day baseline ridership at this hour",
+          "effect_value": 58.98,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:rolling_mean_28d_same_hour"
+        },
+        {
+          "internal_key": "month",
+          "display_label": "time of year",
+          "effect_value": -43.41,
+          "direction": "negative",
+          "source_reference": "lightgbm_pred_contrib:month"
+        }
+      ],
+      "uncertainty_warning": "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
+      "operator_explanation": "Peak #1 at 16:00: expected demand is 265 rentals. Comparable historical days average 413 rentals at 16:00 (-148 rentals). Key LightGBM drivers: upward contributions from last week's ridership at the same hour (+73), recent 28-day baseline ridership at this hour (+59); offset by time of year (-43). Caution (Less reliable): Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches."
+    },
+    {
+      "rank": 2,
+      "hour": 13,
+      "target_timestamp": "2012-12-22 13:00:00",
+      "predicted_rentals": 263.02,
+      "raw_predicted_rentals": 263.02,
+      "comparable_hour_reference": 442.75,
+      "difference_vs_comparable": -179.73,
+      "top_factors": [
+        {
+          "internal_key": "lag_168",
+          "display_label": "last week's ridership at the same hour",
+          "effect_value": 98.15,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:lag_168"
+        },
+        {
+          "internal_key": "month",
+          "display_label": "time of year",
+          "effect_value": -45.56,
+          "direction": "negative",
+          "source_reference": "lightgbm_pred_contrib:month"
+        },
+        {
+          "internal_key": "rolling_mean_28d_same_hour",
+          "display_label": "recent 28-day baseline ridership at this hour",
+          "effect_value": 42.61,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:rolling_mean_28d_same_hour"
+        }
+      ],
+      "uncertainty_warning": "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
+      "operator_explanation": "Peak #2 at 13:00: expected demand is 263 rentals. Comparable historical days average 443 rentals at 13:00 (-180 rentals). Key LightGBM drivers: upward contributions from last week's ridership at the same hour (+98), recent 28-day baseline ridership at this hour (+43); offset by time of year (-46). Caution (Less reliable): Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches."
+    },
+    {
+      "rank": 3,
+      "hour": 15,
+      "target_timestamp": "2012-12-22 15:00:00",
+      "predicted_rentals": 255.33,
+      "raw_predicted_rentals": 255.33,
+      "comparable_hour_reference": 428.5,
+      "difference_vs_comparable": -173.17,
+      "top_factors": [
+        {
+          "internal_key": "lag_168",
+          "display_label": "last week's ridership at the same hour",
+          "effect_value": 71.99,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:lag_168"
+        },
+        {
+          "internal_key": "month",
+          "display_label": "time of year",
+          "effect_value": -44.76,
+          "direction": "negative",
+          "source_reference": "lightgbm_pred_contrib:month"
+        },
+        {
+          "internal_key": "rolling_mean_28d_same_hour",
+          "display_label": "recent 28-day baseline ridership at this hour",
+          "effect_value": 38.68,
+          "direction": "positive",
+          "source_reference": "lightgbm_pred_contrib:rolling_mean_28d_same_hour"
+        }
+      ],
+      "uncertainty_warning": "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
+      "operator_explanation": "Peak #3 at 15:00: expected demand is 255 rentals. Comparable historical days average 428 rentals at 15:00 (-173 rentals). Key LightGBM drivers: upward contributions from last week's ridership at the same hour (+72), recent 28-day baseline ridership at this hour (+39); offset by time of year (-45). Caution (Less reliable): Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches."
+    }
+  ],
+  "comparable_day_stats": {
+    "forecast_date": "2012-12-22",
+    "matching_tier": "same_holiday_and_weekend",
+    "matching_criteria": "Fallback across all prior history matching holiday=0 and weekend=1",
+    "comparable_day_count": 12,
+    "comparable_dates": [
+      "2012-11-10",
+      "2012-11-11",
+      "2012-11-17",
+      "2012-11-18",
+      "2012-11-24",
+      "2012-11-25",
+      "2012-12-01",
+      "2012-12-02",
+      "2012-12-08",
+      "2012-12-09",
+      "2012-12-15",
+      "2012-12-16"
+    ],
+    "reference_daily_total": 4655.83,
+    "reference_daily_median": 4858.0,
+    "hourly_reference_mean": {
+      "0": 100.58,
+      "1": 81.5,
+      "2": 60.33,
+      "3": 27.67,
+      "4": 7.83,
+      "5": 8.17,
+      "6": 14.83,
+      "7": 44.67,
+      "8": 106.0,
+      "9": 182.67,
+      "10": 272.5,
+      "11": 352.58,
+      "12": 428.92,
+      "13": 442.75,
+      "14": 428.0,
+      "15": 428.5,
+      "16": 413.0,
+      "17": 311.08,
+      "18": 248.17,
+      "19": 199.17,
+      "20": 152.92,
+      "21": 135.92,
+      "22": 117.5,
+      "23": 90.58
+    },
+    "fallback_used": true,
+    "insufficient_history": false
+  },
+  "reliability": {
+    "status": "Less reliable",
+    "reasons": [
+      "Used broadened historical comparison (12 days) due to limited exact seasonal/holiday matches.",
+      "Recent 7-day demand variability across comparable hours is elevated (median coefficient of variation >= 45%)."
+    ],
+    "flags": [
+      "rare_calendar_combination",
+      "high_recent_volatility"
+    ],
+    "is_calibrated_interval": false
+  },
+  "fact_sources": [
+    "lightgbm_pred_contrib:day_of_month",
+    "lightgbm_pred_contrib:day_of_week",
+    "lightgbm_pred_contrib:hour",
+    "lightgbm_pred_contrib:is_holiday",
+    "lightgbm_pred_contrib:is_weekend",
+    "lightgbm_pred_contrib:is_workingday",
+    "lightgbm_pred_contrib:lag_168",
+    "lightgbm_pred_contrib:lag_24",
+    "lightgbm_pred_contrib:lag_48",
+    "lightgbm_pred_contrib:month",
+    "lightgbm_pred_contrib:rolling_mean_28d_same_hour",
+    "lightgbm_pred_contrib:rolling_mean_7d_same_hour",
+    "lightgbm_pred_contrib:rolling_std_7d_same_hour",
+    "lightgbm_pred_contrib:season"
+  ],
+  "reconciliation": {
+    "method": "lightgbm_pred_contrib",
+    "bias_included": true,
+    "max_abs_difference": 0.0,
+    "reconciled": true
+  },
+  "model_limitations": [
+    "Predictions are point estimates without weather forecasts; unconstrained regression outputs may occasionally be slightly negative at ultra-low overnight hours."
+  ]
+}

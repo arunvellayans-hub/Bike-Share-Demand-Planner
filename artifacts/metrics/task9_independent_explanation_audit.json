@@ -1,0 +1,135 @@
+{
+  "audit_name": "Task 9 — Explanation Faithfulness and Trustworthiness Independent Audit",
+  "audit_timestamp": "2026-12-07T09:02:00Z",
+  "overall_status": "PASS WITH WARNINGS",
+  "approved_for_task_10": true,
+  "frozen_model": "LightGBM Config C",
+  "coverage_matrix": {
+    "validation_period": "2012-11-06 to 2012-12-03 (28 dates)",
+    "test_period": "2012-12-04 to 2012-12-31 (28 dates)",
+    "lightgbm": {
+      "available_count": 56,
+      "validation_covered": 28,
+      "test_covered": 28,
+      "duplicate_dates": [],
+      "missing_dates": [],
+      "parquet_mismatches": 0,
+      "status": "PASS"
+    },
+    "seasonal_naive": {
+      "available_count": 56,
+      "validation_covered": 28,
+      "test_covered": 28,
+      "duplicate_dates": [],
+      "missing_dates": [],
+      "parquet_mismatches": 0,
+      "status": "PASS"
+    },
+    "holt_winters": {
+      "available_count": 5,
+      "validation_covered": 3,
+      "test_covered": 2,
+      "duplicate_dates": [],
+      "available_dates": ["2012-11-06", "2012-11-14", "2012-11-22", "2012-12-12", "2012-12-25"],
+      "missing_validation_count": 25,
+      "missing_test_count": 26,
+      "parquet_mismatches": 0,
+      "status": "PASS WITH WARNINGS",
+      "reason": "run_explainability_pipeline() restricts batch Holt-Winters generation to 5 demo_dates for CPU speed; ExplanationEngine supports all 56 dates on demand."
+    }
+  },
+  "raw_and_display_consistency": {
+    "files_checked": 117,
+    "raw_display_mismatches": 0,
+    "lightgbm_clipped_hours": 17,
+    "lightgbm_clipped_days": 10,
+    "holt_winters_clipped_hours_in_sample": 24,
+    "seasonal_naive_unavailable_hours": 16,
+    "seasonal_naive_unavailable_days": 4,
+    "peak_ranking_uses_display_prediction": true,
+    "faithfulness_uses_raw_prediction": true
+  },
+  "lightgbm_native_contribution_audit": {
+    "tolerance": 1e-5,
+    "max_reconciliation_error_all_56": 2.5011104298755527e-12,
+    "daily_driver_mismatches": 0,
+    "peak_driver_mismatches": 0,
+    "perturbation_experiments_count": 11,
+    "perturbation_experiments": [
+      {"case": "Val weekday peak (pos contrib): lag_168 +150", "date": "2012-11-14", "hour": 8, "feature": "lag_168", "orig_val": 601.0, "pert_val": 751.0, "orig_raw_pred": 557.6913, "pert_raw_pred": 649.8368, "pred_delta": 92.1455, "orig_shap": 179.957, "pert_shap": 292.7764},
+      {"case": "Val weekday peak (pos contrib): lag_24 -120", "date": "2012-11-14", "hour": 17, "feature": "lag_24", "orig_val": 608.0, "pert_val": 488.0, "orig_raw_pred": 525.1966, "pert_raw_pred": 510.6112, "pred_delta": -14.5854, "orig_shap": 37.1534, "pert_shap": 31.1879},
+      {"case": "Val weekday peak (pos contrib): lag_168 -180", "date": "2012-11-15", "hour": 8, "feature": "lag_168", "orig_val": 668.0, "pert_val": 488.0, "orig_raw_pred": 655.1514, "pert_raw_pred": 659.8085, "pred_delta": 4.6571, "orig_shap": 229.901, "pert_shap": 176.4073},
+      {"case": "Val weekend afternoon (zero contrib): is_weekend 1->0", "date": "2012-11-18", "hour": 14, "feature": "is_weekend", "orig_val": 1.0, "pert_val": 0.0, "orig_raw_pred": 429.7731, "pert_raw_pred": 429.7731, "pred_delta": 0.0, "orig_shap": 0.0, "pert_shap": 0.0},
+      {"case": "Thanksgiving holiday: 28d mean -100", "date": "2012-11-22", "hour": 14, "feature": "rolling_mean_28d_same_hour", "orig_val": 333.333, "pert_val": 233.333, "orig_raw_pred": 334.1503, "pert_raw_pred": 249.0898, "pred_delta": -85.0606, "orig_shap": 100.219, "pert_shap": 30.224},
+      {"case": "Clipped overnight (neg contrib): lag_24 +80", "date": "2012-11-06", "hour": 2, "feature": "lag_24", "orig_val": 6.0, "pert_val": 86.0, "orig_raw_pred": -3.2413, "pert_raw_pred": 19.5554, "pred_delta": 22.7967, "orig_shap": -31.2924, "pert_shap": -10.7731},
+      {"case": "Test weekday peak (pos contrib): lag_168 +140", "date": "2012-12-06", "hour": 8, "feature": "lag_168", "orig_val": 679.0, "pert_val": 819.0, "orig_raw_pred": 628.7483, "pert_raw_pred": 663.7761, "pred_delta": 35.0279, "orig_shap": 241.1705, "pert_shap": 290.5682},
+      {"case": "Test weekend afternoon: 7d mean +110", "date": "2012-12-08", "hour": 13, "feature": "rolling_mean_7d_same_hour", "orig_val": 316.0, "pert_val": 426.0, "orig_raw_pred": 395.351, "pert_raw_pred": 448.5783, "pred_delta": 53.2274, "orig_shap": -9.2286, "pert_shap": 14.9298},
+      {"case": "Test weekday peak: 7d mean +120", "date": "2012-12-12", "hour": 17, "feature": "rolling_mean_7d_same_hour", "orig_val": 511.571, "pert_val": 631.571, "orig_raw_pred": 492.2368, "pert_raw_pred": 521.8861, "pred_delta": 29.6493, "orig_shap": 8.5016, "pert_shap": 18.9077},
+      {"case": "Christmas holiday (neg contrib): is_holiday 1->0", "date": "2012-12-25", "hour": 13, "feature": "is_holiday", "orig_val": 1.0, "pert_val": 0.0, "orig_raw_pred": 130.2633, "pert_raw_pred": 149.4025, "pred_delta": 19.1393, "orig_shap": -8.5042, "pert_shap": 0.2609},
+      {"case": "Test clipped overnight (neg contrib): 28d mean +40", "date": "2012-12-27", "hour": 3, "feature": "rolling_mean_28d_same_hour", "orig_val": 10.769, "pert_val": 50.769, "orig_raw_pred": -2.7787, "pert_raw_pred": -1.7389, "pred_delta": 1.0398, "orig_shap": -46.9889, "pert_shap": -45.5378}
+    ]
+  },
+  "seasonal_naive_validation": {
+    "valid_timestamps_checked": 10,
+    "all_56_files_mismatches": 0,
+    "available_hours_verified": 1328,
+    "missing_hours_verified": 16,
+    "perturbation_2012_11_14_h8_delta": 100.0,
+    "perturbation_other_hours_max_delta": 0.0
+  },
+  "holt_winters_validation": {
+    "files_audited": 5,
+    "component_reconciliation_max_diff": 0.0,
+    "damped_trend_enabled": false,
+    "legacy_6dec_json_max_diff_val": 0.000408,
+    "legacy_6dec_json_max_diff_test": 0.000579,
+    "full_float64_roundtrip_max_diff": 0.0,
+    "trend_ablation_2012_11_14": {
+      "reported_daily_trend_sum": -13.94,
+      "with_trend_raw_total": 6014.74,
+      "without_trend_raw_total": 6028.81,
+      "observed_delta": -14.07
+    },
+    "direct_internal_state_mutation": "NOT VERIFIED (Statsmodels HoltWintersResults filtered state is read-only; validated via trend=False ablation instead)"
+  },
+  "comparable_day_validation": {
+    "files_checked": 117,
+    "mismatches": 0,
+    "representative_6_cases": [
+      {"date": "2012-11-14", "category": "normal_weekday_val", "matching_tier": "exact_calendar_match", "comparable_day_count": 12, "fallback_used": false, "reference_daily_total": 6118.92, "predicted_daily_total": 5125.03, "difference_in_rentals": -993.89, "max_comparable_date": "2012-11-13"},
+      {"date": "2012-12-12", "category": "normal_weekday_test", "matching_tier": "exact_calendar_match", "comparable_day_count": 12, "fallback_used": false, "reference_daily_total": 5292.25, "predicted_daily_total": 4775.53, "difference_in_rentals": -516.72, "max_comparable_date": "2012-12-11"},
+      {"date": "2012-11-18", "category": "weekend_val", "matching_tier": "exact_calendar_match", "comparable_day_count": 12, "fallback_used": false, "reference_daily_total": 6145.42, "predicted_daily_total": 5216.89, "difference_in_rentals": -928.53, "max_comparable_date": "2012-11-17"},
+      {"date": "2012-12-08", "category": "weekend_test", "matching_tier": "exact_calendar_match", "comparable_day_count": 12, "fallback_used": false, "reference_daily_total": 5065.25, "predicted_daily_total": 4744.55, "difference_in_rentals": -320.7, "max_comparable_date": "2012-12-02"},
+      {"date": "2012-11-22", "category": "holiday_thanksgiving", "matching_tier": "same_holiday_and_weekend", "comparable_day_count": 12, "fallback_used": true, "reference_daily_total": 4939.08, "predicted_daily_total": 4422.35, "difference_in_rentals": -516.73, "max_comparable_date": "2012-11-12"},
+      {"date": "2012-12-25", "category": "holiday_christmas", "matching_tier": "same_holiday_and_weekend", "comparable_day_count": 12, "fallback_used": true, "reference_daily_total": 4637.58, "predicted_daily_total": 1685.84, "difference_in_rentals": -2951.74, "max_comparable_date": "2012-11-22"}
+    ],
+    "test_day_actual_invariance": true
+  },
+  "top_three_peaks": {
+    "files_checked": 117,
+    "mismatches": 0,
+    "deterministic_tie_breaking": "PASS"
+  },
+  "reliability_and_language": {
+    "forbidden_technical_tokens": 0,
+    "causal_claims": 0,
+    "calibrated_interval_violations": 0,
+    "clipped_summary_wording_contradictions": 15
+  },
+  "automated_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -v",
+    "passed": 54,
+    "failed": 0,
+    "xfailed": 1,
+    "warnings": 24,
+    "runtime_seconds": 138.81
+  },
+  "frozen_hashes_preserved": true,
+  "critical_defects": [],
+  "remaining_warnings": [
+    "W1 (Moderate): Clipped-day operator_summary appends reliability.reasons ('...is not clipped at zero') without noting display_prediction floored those hours to 0 (10 LightGBM days, 5 Holt-Winters sample days).",
+    "W2 (Low): Holt-Winters pre-generated JSON coverage is 5/56 dates; 51 dates require on-demand ExplanationEngine generation.",
+    "W3 (Low): Weather-forecast absence appears in model_limitations (56/56 LightGBM files) rather than reliability.reasons.",
+    "W4 (Low): Frozen artifacts/metrics/holt_winters_{validation,test}.json retain 6-decimal parameters (<= 0.00058 diff); updated get_model_info() serializes full float64 (0.0 diff)."
+  ]
+}
